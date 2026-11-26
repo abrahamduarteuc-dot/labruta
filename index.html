@@ -3915,15 +3915,13 @@ function estado(e){ const hoy=hoyS(), per=periodoEime(e.freq,hoy);
 const activoEq=e=>(e.estado||"activo")==="activo";
 const misEq=uid=>DB.equipos.filter(e=>e.resp===uid&&activoEq(e));
 function cumplimiento(uid){ const a=misEq(uid); if(!a.length) return 0; return Math.round(a.filter(x=>estado(x).k==="ok").length/a.length*100); }
-/* El premio (monedas, estrellas, comida) ya NO se paga por cada equipo: se paga UNA SOLA VEZ por persona
-   y por ciclo (quincenal o mensual), cuando completa TODOS sus equipos activos de esa frecuencia. Así,
-   tener más equipos (o un equipo con más puntos de medición) no multiplica el premio — lo que cuenta es
-   cumplir el ciclo completo a tiempo. El monto depende de qué tan atrasada quedó esa verificación final. */
+/* Premio EIME: UNO por persona y por mes, igual para todos, al completar TODOS sus equipos activos del mes
+   (mensuales y las dos quincenas de los quincenales). El monto baja según el atraso del equipo más atrasado. */
+const EIME_P=()=>Object.assign({e:10,m:40},(DB&&DB.config&&DB.config.EIME_PREMIO)||{});
 function premioCicloEime(atraso){
-  if(atraso<=0) return {atraso,dif:"media",monedas:40,comida:0,estrellas:3,msg:"Ciclo EIME completo, a tiempo"};
-  if(atraso===1) return {atraso,dif:"media",monedas:30,comida:0,estrellas:2,msg:"Ciclo EIME completo, con 1 día de atraso"};
-  if(atraso===2) return {atraso,dif:"baja",monedas:20,comida:0,estrellas:2,msg:"Ciclo EIME completo, con 2 días de atraso"};
-  return {atraso,dif:"baja",monedas:10,comida:0,estrellas:1,msg:`Ciclo EIME completo, con ${atraso} días de atraso`};
+  const k=EIME_P(), i=atraso<=0?0:atraso===1?1:atraso===2?2:3;
+  return {atraso,dif:i<2?"media":"baja",comida:0,estrellas:Math.max(1,Math.round(k.e*[1,.7,.5,.3][i])),monedas:Math.round(k.m*[1,.75,.5,.25][i]),
+    msg:"Premio EIME del mes completo, "+(i===0?"a tiempo":i===1?"con 1 día de atraso":`con ${atraso} días de atraso`)};
 }
 
 /* ====================== VISTA PREVIA (sin planilla) ====================== */
@@ -3984,17 +3982,22 @@ const LOCAL={
     DB.verif.push(fila);
     u.ultimaActividad=Date.now();
 
-    const per=periodoEime(e.freq,fecha), venceCiclo=per.fin, grupo=e.freq==="quincenal"?"quincenal":"mensual";
-    const misDelGrupo=misEq(u.id).filter(x=>(x.freq==="quincenal"?"quincenal":"mensual")===grupo);
-    const pendientesEq=misDelGrupo.filter(x=>!verifEn(x,periodoEime(x.freq,fecha)));
-    const completo=pendientesEq.length===0;
-
-    let premio={monedas:0,estrellas:0,comida:0,sinEfecto:false,conforme,equipo:e.n,ciclo:false,
-      msg:`Guardado. Te falta${pendientesEq.length===1?"":"n"} ${pendientesEq.length} equipo${pendientesEq.length===1?"":"s"} por verificar en ${per.nombre} para completar el ciclo y recibir el premio.`};
-    if(completo){
-      const atraso=Math.round((parse(fecha)-parse(venceCiclo))/DAY), pr=premioCicloEime(atraso);
+    const ym=fecha.slice(0,7), yaCobro=DB.verif.some(v=>v!==fila&&v.usuario===u.id&&v.ciclo&&v.fecha.slice(0,7)===ym);
+    const items=[]; misEq(u.id).forEach(q=>{ if(q.freq==="quincenal"){ items.push([q,periodoEime("quincenal",ym+"-01")],[q,periodoEime("quincenal",ym+"-16")]); } else items.push([q,periodoEime(q.freq,fecha)]); });
+    let pYa=0,pFut=0,perd=0,atrasoMax=0;
+    items.forEach(([q,pp])=>{ const fs=DB.verif.filter(v=>v.eq===q.id&&v.fecha>=pp.ini&&v.fecha<=pp.finCal).map(v=>v.fecha).sort();
+      if(!fs.length){ if(pp.ini<=fecha){ pYa++; if(pp.finCal<fecha) perd++; } else pFut++; return; }
+      atrasoMax=Math.max(atrasoMax,Math.round((parse(fs[0])-parse(pp.fin))/DAY)); });
+    const completo=pYa+pFut===0;
+    const msgSin=yaCobro?"Guardado. Ya cobraste tu premio EIME de este mes."
+      :perd?"Guardado. Este mes ya no alcanza el premio EIME porque pasó una quincena sin verificar."
+      :pYa?`Guardado. Te falta${pYa===1?"":"n"} ${pYa} ${pYa===1?"verificación":"verificaciones"} de EIME este mes para completar el premio mensual.`
+      :"Guardado. Vas al día: el premio del mes se paga al verificar la 2ª quincena.";
+    let premio={monedas:0,estrellas:0,comida:0,sinEfecto:false,conforme,equipo:e.n,ciclo:false,msg:msgSin};
+    if(completo&&!yaCobro){
+      const pr=premioCicloEime(atrasoMax);
       fila.ciclo=true; fila.estrellas=pr.estrellas; fila.premioMonedas=pr.monedas; fila.premioComida=pr.comida;
-      const enf=aplicaEvento(u,{comida:pr.comida,monedas:pr.monedas,estrellas:pr.estrellas,motivo:`EIME ${per.nombre} (${grupo}) · ${pr.msg}`});
+      const enf=aplicaEvento(u,{comida:pr.comida,monedas:pr.monedas,estrellas:pr.estrellas,motivo:`EIME ${ym} (mes completo) · ${pr.msg}`});
       premio={monedas:pr.monedas,estrellas:pr.estrellas,comida:pr.comida,sinEfecto:enf,conforme,msg:pr.msg,dif:pr.dif,equipo:e.n,ciclo:true};
     }
     return okd({premio}); },
@@ -4513,7 +4516,7 @@ function vRank(me){
     <span class="pos">${k+1}</span><span class="pm">${petOf(f.u,{info:f.i})}</span>
     <span class="nm"><b>${esc(f.u.nombre)}</b><span>${esc(nomMascota(f.u))} · ${EST_NOM[f.i.est].toLowerCase()} · ${misEq(f.u.id).length} equipos · ${cumplimiento(f.u.id)} % al día</span></span>
     <span class="pts">${f.u.estrellasMes||0}<span>estrellas</span></span></div>`).join("")}</div>
-  <div class="note"><b>Cómo se juntan estrellas:</b> verificar un EIME en fecha da 3 estrellas, hasta 3 días tarde 2, y más tarde 1. Las estrellas no se pierden ni se gastan${ACUM()?" y se van acumulando, sin reinicio mensual":(EST_N()>1?`, y se reinician cada ${EST_N()} meses`:", y se reinician cada mes")}. Las monedas son aparte y sirven para la mascota.</div>`;
+  <div class="note"><b>Cómo se juntan estrellas:</b> cumplir todos tus EIME del mes da ${premioCicloEime(0).estrellas} estrellas, una sola vez al mes y por igual para todos, tengas los equipos que tengas. Con 1 día de atraso da ${premioCicloEime(1).estrellas}, con 2 días ${premioCicloEime(2).estrellas} y con 3 o más ${premioCicloEime(3).estrellas}. Las estrellas no se pierden ni se gastan${ACUM()?" y se van acumulando, sin reinicio mensual":(EST_N()>1?`, y se reinician cada ${EST_N()} meses`:", y se reinician cada mes")}. Las monedas son aparte y sirven para la mascota.</div>`;
 }
 
 /* ---------- 5S ---------- */
