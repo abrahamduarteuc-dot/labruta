@@ -983,6 +983,12 @@ td.num{font-family:var(--f-mono);text-align:right}
 .pz-ver{flex:1 0 100%;margin:-4px 0 0;font-size:12.5px;font-weight:700;color:var(--accent);text-align:right}
 .esresumen{margin:0 0 12px;font-size:14px;color:var(--fg-dim)}
 .esinf{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.repav{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--m-eime);background:var(--surface);border-radius:14px;padding:14px;margin:0 0 14px}
+.repav .ri{font-size:24px;line-height:1}.repav>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.repav b{font-size:15px}.repav span{font-size:13px;color:var(--fg-dim)}
+.repav.ok{border-left-color:var(--ok);align-items:center}.repav.ok .ri{color:var(--ok);font-weight:800}
+.repbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.repav>div>.btn.ghost{align-self:flex-start}
+.replink{margin:0;font-size:13px}.pz-rep{display:inline-block;color:var(--m-eime);margin-right:6px}
 .esresumen p{margin:0 0 6px}
 .esresumen b{color:var(--fg);font-variant-numeric:tabular-nums}
 .esresumen b.mal{color:var(--bad)}
@@ -3332,7 +3338,7 @@ function vMetaEquipo(){
       </ul></div>
     <div class="pz-premios">${PR.map(p=>`<div class="pz-p ${a.pct>=p.pct?"ok":""}" data-k="${p.k}" title="${esc(p.req)}">
       ${ilustracion(p.k)}<b>${p.n}</b><span>${p.pct}%</span></div>`).join("")}</div>
-    <span class="pz-ver">Ver estatus EIME y 5S ›</span>
+    <span class="pz-ver">${repVentanaC()&&!(repCfgC().hecho&&String(repCfgC().hecho.fecha||"").slice(0,7)===hoyS().slice(0,7))?`<b class="pz-rep">📑 Reportes de ${repMes()} listos para emitir</b> `:""}Ver estatus EIME y 5S ›</span>
   </section>`;
 }
 
@@ -3995,7 +4001,7 @@ const eRespNom=z=>{ const o=z.resp?U(z.resp):null; return o?primer(o.nombre):"";
 function vEstatus(){
   const tabs=`<div class="tabs"><button data-act="esTab" data-t="eime" aria-pressed="${eTab==="eime"}">Estatus EIME</button><button data-act="esTab" data-t="s5" aria-pressed="${eTab==="s5"}">Estatus 5S</button></div>`;
   return `<div class="pagehead"><div><h2>Estatus del laboratorio</h2><p>${eTab==="eime"?"Todos los equipos y su verificación":"Dónde hay 5S en los planos"}</p></div>${tabs}</div>
-    ${eTab==="eime"?eEime():e5S()}`;
+    ${vRepAviso()}${eTab==="eime"?eEime():e5S()}`;
 }
 
 /* --- EIME: todos los equipos activos, de lo más urgente a lo más al día --- */
@@ -4055,6 +4061,33 @@ function eAbrirZona(pid,zid){
     <p class="esresp"><span class="sw" style="background:${z.resp?col5(z.resp):"var(--fg-mute)"}"></span>${resp?`Responsable: <b>${esc(resp)}</b>`:"Sin responsable asignado"}<span>${esc(pl.nombre)}</span></p>
     <div class="trlist">${uns.map(fila).join("")}</div></div>`);
 }
+/* --- Reportes de fin de mes: aviso en Estatus y en la tarjeta de metas --- */
+const repCfgC=()=>Object.assign({dias:5,hecho:null},(DB&&DB.config&&DB.config.REPORTES)||{});
+function repVentanaC(){ const h=hoyS(), d=parse(h); return d.getDate()>ultDiaMes(d.getFullYear(),d.getMonth())-repCfgC().dias; }
+const repMes=()=>MESES[parse(hoyS()).getMonth()];
+function vRepAviso(){
+  if(!repVentanaC()) return "";
+  const k=repCfgC(), h=k.hecho, u=yo();
+  if(h&&h.fecha&&h.fecha.slice(0,7)===hoyS().slice(0,7)){ const q=U(h.uid);
+    return `<div class="repav ok"><span class="ri">✔</span><div><b>Reportes de ${repMes()} guardados</b><span>${esc(q?primer(q.nombre):"Alguien")} los subió a la carpeta compartida el ${fmt(h.fecha)}.</span></div>
+      ${u&&(u.id===h.uid||u.admin)?`<button class="btn ghost sm" data-act="repDeshacer">Deshacer</button>`:""}</div>`; }
+  const ult=d2s(new Date(parse(hoyS()).getFullYear(),parse(hoyS()).getMonth()+1,0));
+  return `<div class="repav"><span class="ri">📑</span><div><b>Reportes de ${repMes()} listos para emitir y guardar</b>
+      <span>Hasta el ${fmt(ult)}. Descarga los tres y súbelos a la carpeta compartida. Luego márcalo para avisar al equipo.</span>
+      <div class="repbtn"><button class="btn sm" data-act="regTodo">${ic("doc",15)} Informe EIME (PDF)</button><button class="btn sm" data-act="aud5s">${ic("doc",15)} Informe 5S (PDF)</button>
+        <button class="btn sm" data-act="repExcel">${ic("doc",15)} Excel EIME</button></div>
+      <div id="repRes"></div>
+      <button class="btn ghost sm" data-act="repHecho">${ic("chk",15)} Ya los subí a la carpeta</button></div></div>`;
+}
+const REPACT={
+  async repExcel(d,btn){ btn.disabled=true; btn.textContent="Generando… (puede tardar un minuto)";
+    const r=await call("exportarExcel"); btn.disabled=false; btn.innerHTML=`${ic("doc",15)} Excel EIME`;
+    if(!r.ok){ toast(r.msg,"!"); return; }
+    const box=$("#repRes"); if(box) box.innerHTML=r.url?`<p class="replink">Listo: <a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.nombre||"Abrir Excel")}</b></a> (se abre en Drive; desde ahí se descarga)</p>`
+      :`<p class="replink">En la vista previa no se genera el archivo.</p>`; },
+  async repHecho(){ const r=await call("reporteGuardado",{}); if(!r.ok){ toast(r.msg,"!"); return; } render(); toast("Marcado: reportes guardados"); },
+  async repDeshacer(){ const r=await call("reporteGuardado",{deshacer:true}); if(!r.ok){ toast(r.msg,"!"); return; } render(); }
+};
 const ESACT={
   "go-estatus"(){ go("estatus"); },
   esTab(d){ eTab=d.t; render(); },
@@ -4469,7 +4502,9 @@ const LOCAL={
     if(DB.verif.some(v=>v.eq===e.id)) return err("TIENE_HISTORIAL","Este equipo ya tiene verificaciones: usa Dar de baja.");
     DB.equipos=DB.equipos.filter(x=>x.id!==e.id);
     return okd(); },
-  exportarExcel(p){ if(!adminL(p)) return err("SIN_PERMISO","Solo el administrador."); return okd({demo:true}); },
+  exportarExcel(p){ const u=authL(p); if(!u||(!u.admin&&!repVentanaC())) return err("SIN_PERMISO","Solo el administrador."); return okd({demo:true}); },
+  reporteGuardado(p){ const u=authL(p); if(!u) return err("PIN_INVALIDO","Vuelve a ingresar."); if(!repVentanaC()) return err("FUERA","Fuera de los últimos días del mes.");
+    DB.config.REPORTES=Object.assign(repCfgC(),{hecho:p.deshacer?null:(repCfgC().hecho||{uid:u.id,fecha:hoyS(),ts:Date.now()})}); return okd(); },
   guardarPlano5s(p){ if(!adminL(p)) return err("SIN_PERMISO","Solo el administrador.");
     const pl=p.plano||{}; if(!pl.id||!String(pl.nombre||"").trim()) return err("PLANO","El plano necesita un nombre.");
     const L=DB.planos5s=DB.planos5s||[], c=JSON.parse(JSON.stringify(pl)), i=L.findIndex(x=>x.id===c.id);
@@ -5459,7 +5494,7 @@ const ACT={
 document.addEventListener("click",ev=>{
   if(ev.target.closest("[data-close]")){ closeSheet(); PIN=null; return; }
   const t=ev.target.closest("[data-act]"); if(!t) return;
-  const fn=ACT[t.dataset.act]||ZACT[t.dataset.act]||EACT[t.dataset.act]||RACT[t.dataset.act]||JACT[t.dataset.act]||RTACT[t.dataset.act]||HACT[t.dataset.act]||DACT[t.dataset.act]||TRACT[t.dataset.act]||ESACT[t.dataset.act]; if(fn) fn(t.dataset,t,ev);
+  const fn=ACT[t.dataset.act]||ZACT[t.dataset.act]||EACT[t.dataset.act]||RACT[t.dataset.act]||JACT[t.dataset.act]||RTACT[t.dataset.act]||HACT[t.dataset.act]||DACT[t.dataset.act]||TRACT[t.dataset.act]||ESACT[t.dataset.act]||REPACT[t.dataset.act]; if(fn) fn(t.dataset,t,ev);
 });
 document.addEventListener("change",async ev=>{
   const f=ev.target.closest("[data-act-change='eqTipo'],[data-act-change='eqPasa']");
