@@ -625,47 +625,6 @@ td.num{font-family:var(--f-mono);text-align:right}
 .rg-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .rg-panel h3{margin:0 0 4px;font-size:16px}.rg-panel p{margin:0 0 12px;font-size:13px;color:var(--fg-dim)}
 .rg-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
-#printov{position:fixed;inset:0;z-index:200;background:#d9dfe2;overflow:auto;color:#111}
-.rg-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #c5ced2;z-index:2}
-.rg-papel{padding:16px;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-x:auto}
-.rg-hoja{background:#fff;width:210mm;min-height:297mm;padding:12mm;box-sizing:border-box;font:11px/1.35 Arial,Helvetica,sans-serif;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.2);flex:none}
-.rg-cab{width:100%;border-collapse:collapse;margin-bottom:10px}.rg-cab td{border:1px solid #111;padding:5px 8px}
-.rg-cod{width:26mm;text-align:center;font-weight:700;font-size:14px}.rg-t1{text-align:center;font-weight:700;font-size:14px}.rg-t2{text-align:center;font-weight:700;font-size:15px}
-.rg-dos{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-bottom:8px;align-items:start}
-.rg-tit{background:#e4e9eb;border:1px solid #111;font-weight:700;padding:4px 8px;letter-spacing:.4px;font-size:11px}
-.rg-tit2{margin-top:6px}
-.rg-kv{width:100%;border-collapse:collapse}.rg-kv th,.rg-kv td{border:1px solid #888;padding:3px 6px;text-align:left;font-size:10.5px;vertical-align:top}
-.rg-kv th{width:42%;font-weight:600;background:#f6f8f9}
-.rg-res{width:100%;border-collapse:collapse;margin-top:0;table-layout:fixed}
-.rg-res th,.rg-res td{border:1px solid #444;padding:3px 4px;font-size:9.5px;text-align:center;vertical-align:middle}
-.rg-res th{background:#e4e9eb;font-weight:700}.rg-res .rg-f{white-space:nowrap}
-.rg-res .rg-obs{text-align:left;word-break:break-word}.rg-no td{font-weight:700;background:#f3f3f3}
-.rg-vacio{padding:14px!important;font-style:italic;color:#555}
-.rg-resumen{margin-top:8px;font-size:10.5px}
-.rg-firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22mm;text-align:center;font-size:10px}
-.rg-firmas span{display:block;border-bottom:1px solid #111;height:14mm;margin-bottom:3px}
-@page{size:A4;margin:0}
-@media print{
-  body.rg-on>*:not(#printov){display:none!important}
-  body.rg-on{background:#fff!important}
-  #printov{position:static!important;background:#fff!important;overflow:visible!important}
-  .rg-bar{display:none!important}.rg-papel{padding:0!important;gap:0!important;display:block!important}
-  .rg-hoja{box-shadow:none!important;width:auto!important;min-height:0!important;page-break-after:always;break-after:page;padding:12mm!important}
-  .rg-hoja:last-child{page-break-after:auto;break-after:auto}
-  .rg-res tr{page-break-inside:avoid}.rg-res thead{display:table-header-group}
-}
-@media (max-width:600px){.rg-hoja{zoom:.42}.rg-papel{padding:8px}}
-.rg-hoja *{box-sizing:border-box}
-.rg-hoja table{min-width:0!important;max-width:100%}
-.rg-hoja th,.rg-hoja td{text-transform:none!important;letter-spacing:normal!important;font-family:Arial,Helvetica,sans-serif!important;color:#111!important}
-.rg-hoja .rg-kv th{font-size:10.5px!important}
-.rg-hoja .rg-res th{font-size:9px!important}
-.rg-dos>div{min-width:0}
-@media print{.rg-hoja{width:210mm!important;overflow:hidden}}
-.rg-hoja .rg-res th{white-space:normal!important;overflow-wrap:break-word;line-height:1.15;padding:3px 2px!important}
-
-.rg-hoja .rg-pie{margin-top:18px;padding-top:6px;border-top:1px solid #bbb;font-size:9px;color:#666;text-align:center}
-.rg-hoja .rg-res tbody tr:nth-child(even) td:not([rowspan]){background:#fafafa}
 /* ---- 5S: evidencia y juez ---- */
 .j5grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .j5zona{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -1023,6 +982,7 @@ td.num{font-family:var(--f-mono);text-align:right}
 .pz{cursor:pointer}
 .pz-ver{flex:1 0 100%;margin:-4px 0 0;font-size:12.5px;font-weight:700;color:var(--accent);text-align:right}
 .esresumen{margin:0 0 12px;font-size:14px;color:var(--fg-dim)}
+.esinf{display:flex;justify-content:flex-end;margin:-4px 0 10px}
 .esresumen p{margin:0 0 6px}
 .esresumen b{color:var(--fg);font-variant-numeric:tabular-nums}
 .esresumen b.mal{color:var(--bad)}
@@ -2409,83 +2369,454 @@ document.addEventListener("click",async ev=>{
   const k=CAL.k; CAL=null; closeSheet(); render(); toast("Emergencia "+GESTION[k].n+" activada");
 });
 
-/* ====================== HOJA DE AUDITORÍA (impresión del registro RC-SGI-06-02) ====================== */
+/* ====================== INFORMES PARA AUDITOR (EIME y 5S) ======================
+   Se abren sobre la app como hojas A4 listas para imprimir / guardar como PDF, o para
+   descargar como un HTML independiente. Solo leen datos que ya están en la app. */
 const REG_COD={codigo:"RC-SGI-06-02",version:"01",fecha:"30-05-2018"};
-const regAnios=()=>[...new Set(DB.verif.map(v=>String(v.fecha).slice(0,4)))].sort().reverse();
+const AU_C={az:"#0B4F9C",ok:"#1F8A5B",no:"#C8372D",wa:"#D4900A",pl:"#7FA7D6",gr:"#DDE3E8"};
+const AU_NV=["#EEF1F4","#DCD2F4","#BCA6EA","#9579DB","#7050C8","#4B2CA3"];   // sin 5S, 1S … 5S
+const AU_CSS=`
+#printov{position:fixed;inset:0;z-index:200;background:#C9D2D9;overflow:auto;color:#14202B}
+.au-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #B7C2CB;font:600 14px system-ui,sans-serif}
+.au-bar span{display:flex;gap:8px;flex-wrap:wrap}
+.au-papel{padding:18px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.au-hoja{--az:#0B4F9C;--az2:#EAF1FA;--az3:#C5D7EE;--ink:#14202B;--mute:#5A6977;--line:#D7DFE6;--ok:#1F8A5B;--okb:#E1F2E9;--no:#C8372D;--nob:#FBE4E1;--wa:#A86E00;--wab:#FDF0D5;--s5:#5A38B5;
+  background:#fff;width:210mm;min-height:297mm;padding:11mm 11mm 9mm;box-sizing:border-box;font:9pt/1.38 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);
+  box-shadow:0 3px 14px rgba(0,0,0,.18);flex:none;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.au-hoja *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-transform:none;letter-spacing:normal}
+.au-hoja th,.au-hoja td{white-space:normal;position:static;letter-spacing:normal;text-transform:none;font-family:inherit}
+.au-hoja table{border-collapse:collapse;width:100%;min-width:0}
+.au-hoja h1,.au-hoja h2,.au-hoja h3,.au-hoja h4,.au-hoja p{margin:0}
+.au-hoja svg{display:block}
+/* encabezado del registro */
+.au-head{display:grid;grid-template-columns:31mm 1fr 46mm;border:1.2px solid var(--az);border-radius:2.4mm;overflow:hidden;margin-bottom:3.5mm}
+.au-cod{background:var(--az);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm;text-align:center}
+.au-cod span{font-size:6.8pt;opacity:.85;text-transform:uppercase;letter-spacing:.08em}.au-cod b{font-size:15pt;line-height:1.1;overflow-wrap:anywhere}
+.au-titulo{padding:2.4mm 4mm;min-width:0}
+.au-titulo span{font-size:7pt;font-weight:700;color:var(--az);text-transform:uppercase;letter-spacing:.1em}
+.au-titulo h1{font-size:14pt;line-height:1.15;margin:.3mm 0}.au-titulo p{font-size:8.6pt;color:var(--mute);overflow-wrap:anywhere}
+.au-ctl{border-left:1px solid var(--az3)}.au-ctl th,.au-ctl td{font-size:7.8pt;padding:1.2mm 2.4mm;border-bottom:1px solid var(--az3);text-align:left}
+.au-ctl tr:last-child th,.au-ctl tr:last-child td{border-bottom:0}.au-ctl th{color:var(--mute);font-weight:600;width:38%;background:var(--az2)}
+/* franja de estado */
+.au-estado{display:grid;grid-template-columns:auto repeat(3,1fr);gap:2.5mm;align-items:stretch;margin-bottom:3.5mm}
+.au-estado>div{border:1px solid var(--line);border-radius:2mm;padding:1.6mm 2.6mm;min-width:0}
+.au-estado span{display:block;font-size:6.8pt;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.au-estado b{font-size:9pt;overflow-wrap:anywhere}
+.au-estado .au-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:9.5pt;padding:1.6mm 4mm;border:0}
+.c-aldia{background:var(--okb);color:var(--ok)}.c-programado{background:var(--az2);color:var(--az)}.c-porverif{background:var(--wab);color:var(--wa)}.c-vencido{background:var(--nob);color:var(--no)}.c-inactivo{background:#ECEEF0;color:#4A5560}
+/* tarjetas de datos */
+.au-dos{display:grid;grid-template-columns:1.12fr 1fr;gap:3.5mm;margin-bottom:3.5mm;align-items:start}
+.au-card{border:1px solid var(--line);border-radius:2mm;overflow:hidden;min-width:0;break-inside:avoid}
+.au-card h3{background:var(--az);color:#fff;font-size:7.6pt;letter-spacing:.07em;text-transform:uppercase;padding:1.5mm 3mm;font-weight:700}
+.au-kv th,.au-kv td{padding:1mm 3mm;font-size:8.4pt;border-bottom:1px solid #EDF1F4;text-align:left;vertical-align:top}
+.au-kv tr:last-child th,.au-kv tr:last-child td{border-bottom:0}
+.au-kv th{width:43%;color:var(--mute);font-weight:600}.au-kv td{overflow-wrap:anywhere}
+/* títulos de sección */
+.au-sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.6px solid var(--az);margin:1mm 0 2mm;padding-bottom:.8mm}
+.au-sec h2{font-size:9.5pt;color:var(--az);text-transform:uppercase;letter-spacing:.07em}
+.au-sec small{font-size:8pt;color:var(--mute)}.au-sec small b{color:var(--ink)}
+/* tabla de resultados */
+.au-res{table-layout:fixed}
+.au-res th{background:var(--az);color:#fff;font-weight:600;font-size:7pt;line-height:1.15;padding:1.5mm .8mm;text-align:center;vertical-align:middle;border-right:1px solid rgba(255,255,255,.22);overflow-wrap:normal;word-break:normal;hyphens:manual}
+.au-res th:last-child{border-right:0}
+.au-res td{padding:1mm 1mm;font-size:7.9pt;text-align:center;vertical-align:middle;border-bottom:1px solid #E5EBEF;overflow-wrap:anywhere;word-break:break-word}
+.au-res tbody{break-inside:avoid}
+.au-res tbody tr:first-child td{border-top:1.3px solid var(--az3)}
+.au-res tbody.par td{background:#F6F9FC}
+.au-res td.au-f{font-weight:700;line-height:1.2;white-space:nowrap;font-size:7.6pt}.au-f small{display:block;font-weight:500;color:var(--mute);font-size:7pt}
+.au-f em{display:block;font-style:normal;font-weight:700;color:var(--wa);font-size:6.8pt}
+.au-res td.au-obs{text-align:left;font-size:7.6pt}
+.au-res td.au-resp{font-size:7.6pt;line-height:1.2}
+.au-res td.mal{color:var(--no);font-weight:700}
+.au-r{display:inline-block;padding:.5mm 1.2mm;border-radius:1mm;font-weight:700;font-size:7pt;line-height:1.15}
+.au-r.ok{color:var(--ok);background:var(--okb)}.au-r.no{color:var(--no);background:var(--nob)}
+.au-res td.au-falta{background:var(--wab)!important;color:var(--wa);font-weight:700;text-align:left;padding:1.6mm 3mm;font-size:7.8pt}
+.au-res td.au-vacio{padding:5mm;font-style:italic;color:var(--mute)}
+.au-nota{margin-top:2.5mm;font-size:7.8pt;color:var(--mute)}
+.au-pie{margin-top:auto;padding-top:2.5mm;border-top:1px solid var(--line);font-size:7.2pt;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.au-hoja>.au-pie{margin-top:auto}
+.au-cuerpo{flex:1 0 auto;display:flex;flex-direction:column}
+/* portada */
+.au-band{background:linear-gradient(118deg,var(--az) 0%,#1E6CC0 100%);color:#fff;border-radius:3mm;padding:4.5mm 6mm;display:flex;justify-content:space-between;align-items:flex-end;gap:5mm;margin-bottom:3.5mm}
+.au-band.s5{background:linear-gradient(118deg,var(--az) 0%,#5A38B5 100%)}
+.au-band span{font-size:7.2pt;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.au-band h1{font-size:17pt;line-height:1.1;margin:.6mm 0 .8mm}.au-band p{font-size:8.6pt;opacity:.9}
+.au-band .big{text-align:right;flex:none}.au-band .big b{display:block;font-size:24pt;line-height:1}.au-band .big small{font-size:7.6pt;opacity:.85}
+.au-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm;margin-bottom:3mm}
+.au-kpi{border:1px solid var(--line);border-top:2.4mm solid var(--c,var(--az));border-radius:2mm;padding:2mm 2.8mm 2.2mm;break-inside:avoid;min-width:0}
+.au-kpi span{display:block;font-size:6.9pt;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700}
+.au-kpi b{display:block;font-size:21pt;line-height:1.08;margin:.6mm 0 .2mm;color:var(--c,var(--ink))}.au-kpi b small{font-size:9pt;color:var(--mute);font-weight:600}
+.au-kpi p{font-size:7.4pt;color:var(--mute);line-height:1.3}
+.au-graf{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:3mm}
+.au-g h4+svg{margin-top:1mm}
+.au-g{border:1px solid var(--line);border-radius:2mm;padding:3mm 3.4mm;min-width:0;break-inside:avoid}
+.au-g h4{font-size:7.6pt;color:var(--az);text-transform:uppercase;letter-spacing:.07em;margin-bottom:1.6mm}
+.au-g.ancho{grid-column:1/-1}
+.au-dona{display:grid;grid-template-columns:38mm 1fr;gap:4mm;align-items:center;padding:1mm 0}
+.au-ley{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2mm;font-size:8pt}
+.au-ley li{display:grid;grid-template-columns:3mm 1fr auto 10mm;gap:1.6mm;align-items:center}
+.au-ley i{width:3mm;height:3mm;border-radius:.7mm;display:block}.au-ley b{text-align:right}.au-ley em{font-style:normal;color:var(--mute);text-align:right;font-size:7.2pt}
+.au-ley.fila{flex-direction:row;flex-wrap:wrap;gap:1mm 4mm}.au-ley.fila li{display:flex;gap:1.4mm}
+.au-hb{display:flex;flex-direction:column;gap:2mm}
+.au-hbr{display:grid;grid-template-columns:var(--lw,26mm) 1fr var(--rw,13mm);gap:2mm;align-items:center;font-size:7.8pt}
+.au-hbr .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.au-hbr .b{display:flex;height:4.8mm;background:#EFF3F6;border-radius:1mm;overflow:hidden}
+.au-hbr .b i{display:block;height:100%;font-style:normal;color:#fff;font-size:6.4pt;font-weight:700;text-align:center;line-height:4.8mm;overflow:hidden}
+.au-hbr .d{text-align:right;font-weight:700}
+.au-tab th{background:var(--az);color:#fff;font-size:7pt;font-weight:600;padding:1.3mm 2mm;text-align:left}
+.au-tab td{font-size:7.9pt;padding:1.4mm 2mm;border-bottom:1px solid #E7ECF0;vertical-align:middle;overflow-wrap:anywhere}
+.au-tab tr:nth-child(even) td{background:#F6F9FC}
+.au-tab td.n,.au-tab th.n{text-align:right}
+.au-dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;margin-right:1.4mm;vertical-align:middle}
+.au-mas{font-size:7.4pt;color:var(--mute);margin-top:1.2mm}
+/* 5S */
+.au-mapa{border:1px solid var(--line);border-radius:2mm;overflow:hidden;margin-bottom:2mm}
+.au-mapa{display:flex;justify-content:center;background:#FBFCFD}.au-mapa svg{width:100%;height:auto;max-height:98mm}
+.au-niv{display:inline-flex;gap:.6mm}.au-niv i{width:3.2mm;height:3.2mm;border-radius:.6mm;background:#EEF1F4;border:.2mm solid #D3DAE0;font-style:normal;font-size:5pt;line-height:3mm;text-align:center;color:#fff;font-weight:700}
+.au-niv i.on{border-color:transparent}
+.au-tz2{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:start}.au-tz td{padding:1.1mm 1.6mm}.au-tz th{padding:1.2mm 1.6mm}.au-tz small{color:var(--mute);font-size:6.8pt}.au-tz .au-niv i{width:2.7mm;height:2.7mm;font-size:4.4pt;line-height:2.5mm}
+.au-fila5{display:grid;grid-template-columns:1.25fr 1fr;gap:2.6mm;margin-bottom:2.6mm}
+@page{size:A4;margin:10mm 10mm 11mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:7pt sans-serif;color:#6B7884}}
+@media print{
+  body.rg-on>*:not(#printov){display:none!important}
+  body.rg-on,body.au-solo{background:#fff!important;margin:0!important}
+  #printov{position:static!important;background:#fff!important;overflow:visible!important}
+  .au-bar{display:none!important}
+  .au-papel{padding:0!important;display:block!important}
+  .au-hoja{box-shadow:none!important;width:auto!important;min-height:0!important;padding:0!important;zoom:1!important;break-after:page;page-break-after:always}
+  .au-hoja:last-child{break-after:auto;page-break-after:auto}
+  .au-res thead{display:table-header-group}
+  .au-pie{margin-top:4mm}
+}
+@media screen and (max-width:860px){.au-hoja{zoom:.82}}
+@media screen and (max-width:700px){.au-hoja{zoom:.6}.au-papel{padding:10px}}
+@media screen and (max-width:520px){.au-hoja{zoom:.44}}
+body.au-solo{margin:0;background:#C9D2D9}
+`;
+function audCss(){ if(!document.getElementById("audcss")){ const s=document.createElement("style"); s.id="audcss"; s.textContent=AU_CSS; document.head.appendChild(s); } }
+let AU_DOC={titulo:"Informe",archivo:"informe"};
+function audAbrir(titulo,archivo,html){
+  audCss(); regCerrar(); AU_DOC={titulo,archivo};
+  const ov=document.createElement("div"); ov.id="printov";
+  ov.innerHTML=`<div class="au-bar"><b>${esc(titulo)}</b><span>
+      <button class="btn sm" data-act="regImprimir">Imprimir / guardar PDF</button>
+      <button class="btn ghost sm" data-act="regHtml">Descargar HTML</button>
+      <button class="btn ghost sm" data-act="regCerrar">Cerrar</button></span></div>
+    <div class="au-papel">${html}</div>`;
+  document.body.appendChild(ov); document.body.classList.add("rg-on"); ov.scrollTop=0;
+  const t0=document.title; document.title=archivo; ov.dataset.t0=t0;   // el nombre sugerido del PDF sale del título
+}
+function regCerrar(){ const o=$("#printov"); if(o){ if(o.dataset.t0) document.title=o.dataset.t0; o.remove(); } document.body.classList.remove("rg-on"); }
+function audHtml(){
+  const p=document.querySelector("#printov .au-papel"); if(!p) return;
+  const doc=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(AU_DOC.titulo)}</title><style>${AU_CSS}</style></head><body class="au-solo"><div class="au-papel">${p.innerHTML}</div></body></html>`;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"})); a.download=AU_DOC.archivo+".html";
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000);
+  toast("HTML descargado");
+}
+const auPct=(a,b)=>b?Math.round(a/b*100):0;
+const auMes=ym=>{ const [y,m]=ym.split("-").map(Number); return MESES[m-1].slice(0,3)+" "+String(y).slice(2); };
+function auMeses(desde,hasta){ const out=[]; let [y,m]=desde.slice(0,7).split("-").map(Number); const fin=hasta.slice(0,7);
+  for(let k=0;k<60;k++){ const ym=`${y}-${String(m).padStart(2,"0")}`; if(ym>fin) break; out.push(ym); m++; if(m>12){ m=1; y++; } } return out; }
+const auFinMes=ym=>{ const [y,m]=ym.split("-").map(Number); return d2s(new Date(y,m,0)); };
 
+/* ---------- gráficos (SVG y HTML simples, imprimen bien) ---------- */
+function auDona(segs,centro,sub){
+  const T=segs.reduce((s,x)=>s+x.v,0), C=2*Math.PI*38; let off=0;
+  const arcs=T?segs.filter(x=>x.v>0).map(x=>{ const L=x.v/T*C, gap=segs.filter(s=>s.v>0).length>1?.9:0;
+    const a=`<circle cx="50" cy="50" r="38" fill="none" stroke="${x.c}" stroke-width="15" stroke-dasharray="${Math.max(0,L-gap).toFixed(2)} ${(C-L+gap).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"/>`;
+    off+=L; return a; }).join(""):"";
+  return `<svg viewBox="0 0 100 100" width="100%"><circle cx="50" cy="50" r="38" fill="none" stroke="#EDF1F4" stroke-width="15"/>${arcs}
+    <text x="50" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#14202B" font-family="Segoe UI,Arial,sans-serif">${centro}</text>
+    <text x="50" y="62" text-anchor="middle" font-size="7.4" fill="#5A6977" font-family="Segoe UI,Arial,sans-serif">${sub}</text></svg>`;
+}
+function auLeyenda(segs,conPct){ const T=segs.reduce((s,x)=>s+x.v,0);
+  return `<ul class="au-ley">${segs.map(x=>`<li><i style="background:${x.c}"></i><span>${esc(x.l)}</span><b>${x.v}</b><em>${conPct?auPct(x.v,T)+" %":""}</em></li>`).join("")}</ul>`; }
+/* columnas apiladas. series=[{n,c,v:[]}]. o.pct: escala 0-100 %; o.etq(i,total) texto sobre la columna */
+function auColumnas(cats,series,o){
+  o=o||{}; const W=o.w||330, H=o.h||118, pl=20, pb=16, pt=11, pr=4, ih=H-pb-pt, iw=W-pl-pr;
+  const tot=cats.map((_,i)=>series.reduce((s,x)=>s+(x.v[i]||0),0));
+  let max=o.pct?100:Math.max(1,...tot); if(!o.pct){ const st=max<=4?1:max<=10?2:max<=25?5:max<=50?10:Math.ceil(max/50)*10; max=Math.ceil(max/(2*st))*2*st; }
+  const y=v=>pt+ih-(v/max*ih), bw=Math.min(o.bw||30,iw/Math.max(1,cats.length)*.62), F='font-family="Segoe UI,Arial,sans-serif"';
+  let g=[0,.5,1].map(f=>{ const v=max*f, yy=y(v).toFixed(1); return `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#E4E9EE" stroke-width=".6"/><text x="${pl-3}" y="${(+yy+2.4).toFixed(1)}" text-anchor="end" font-size="6.6" fill="#7A8794" ${F}>${o.pct?Math.round(v)+"%":Math.round(v)}</text>`; }).join("");
+  cats.forEach((c,i)=>{ const cx=pl+iw/cats.length*(i+.5), x=cx-bw/2; let acc=0;
+    series.forEach(s=>{ const v=s.v[i]||0; if(v<=0) return; const y1=y(acc+v), y0=y(acc);
+      g+=`<rect x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,y0-y1).toFixed(1)}" fill="${s.c}" rx="1"/>`; acc+=v; });
+    const et=o.etq?o.etq(i,tot[i]):(tot[i]?String(tot[i]):"");
+    if(et) g+=`<text x="${cx.toFixed(1)}" y="${(y(o.etqY?o.etqY(i):tot[i])-2.6).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="700" fill="#14202B" ${F}>${et}</text>`;
+    g+=`<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" font-size="7" fill="#5A6977" ${F}>${esc(c)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+function auBarras(rows,max,o){ o=o||{};
+  return `<div class="au-hb" style="${o.lw?`--lw:${o.lw};`:""}${o.rw?`--rw:${o.rw};`:""}">${rows.map(r=>`<div class="au-hbr"><span class="l" title="${esc(r.l)}">${esc(r.l)}</span><span class="b">${r.segs.filter(s=>s.v>0).map(s=>`<i style="width:${(s.v/Math.max(1,max)*100).toFixed(2)}%;background:${s.c}">${s.t!=null?s.t:(s.v/max>.07?s.v:"")}</i>`).join("")}</span><span class="d">${r.der}</span></div>`).join("")}</div>`; }
+
+/* ====================== EIME ====================== */
+const AU_EST={aldia:{t:"Al día",c:AU_C.ok},programado:{t:"En plazo",c:AU_C.pl},porverif:{t:"Por verificar",c:AU_C.wa},vencido:{t:"Vencido",c:AU_C.no},inactivo:{t:"Fuera de servicio",c:"#9AA5AF"}};
+const regAnios=()=>[...new Set(DB.verif.map(v=>String(v.fecha).slice(0,4)))].sort().reverse();
+const auOkV=v=>v.cumple!==false&&(v.det||[]).every(d=>d.ok);
+function auRango(anio){ const hoy=hoyS();
+  return anio==="todo"?{desde:RUTA_INICIO,hasta:hoy,txt:"Todo el historial digital"}
+    :{desde:(anio+"-01-01")<RUTA_INICIO?RUTA_INICIO:anio+"-01-01",hasta:(anio+"-12-31")<hoy?anio+"-12-31":hoy,txt:"Año "+anio}; }
+/* estado de un equipo al día de corte y cumplimiento de cada período desde el inicio del registro digital */
+function audEq(e,rg){
+  const hoy=hoyS(), act=activoEq(e);
+  const todas=DB.verif.filter(v=>v.eq===e.id).sort((a,b)=>(a.fecha+(a.hora||"")).localeCompare(b.fecha+(b.hora||"")));
+  const vs=todas.filter(v=>v.fecha>=rg.desde&&v.fecha<=rg.hasta);
+  const ult=todas[todas.length-1]||null;
+  let cat="inactivo", st=null;
+  if(act){ st=estado(e); cat=verifEn(e,periodoEime(e.freq,hoy))?"aldia":st.k==="bad"?"vencido":st.k==="warn"?"porverif":"programado"; }
+  const per=[];
+  if(act){ let p=periodoEime(e.freq,rg.desde);
+    for(let k=0;k<200&&p.ini<=rg.hasta;k++){ const f=todas.map(v=>v.fecha).find(x=>x>=p.ini&&x<=p.finCal);
+      if(f){ const at=Math.round((parse(f)-parse(p.fin))/DAY); per.push({p,f,est:at>0?"tarde":"ok",at}); }
+      else if(p.finCal<hoy) per.push({p,est:"falta"});
+      p=sigPeriodo(e.freq,p); } }
+  const n=k=>per.filter(x=>x.est===k).length;
+  return {e,vs,todas,ult,ultOk:ult?auOkV(ult):null,cat,st,per,ok:n("ok"),tarde:n("tarde"),falta:n("falta"),sig:act?vence(e):""};
+}
 function regCaja(titulo,filas){
-  return `<div class="rg-bloque"><div class="rg-tit">${titulo}</div><table class="rg-kv">${filas.map(([k,v])=>
-    `<tr><th>${esc(k)}</th><td>${v?esc(v):"&nbsp;"}</td></tr>`).join("")}</table></div>`;
-}
-function regTabla(e,vs){
+  return `<div class="au-card"><h3>${titulo}</h3><table class="au-kv">${filas.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${v&&v!=="—"?esc(v):"—"}</td></tr>`).join("")}</table></div>`; }
+function regTabla(e,d){
   const num=!e.pasa, tem=!!e.temp;
-  const cab=num
-    ?["Fecha","Valor nominal (patrón)","Indicación del instrumento","Error absoluto","Error relativo (%)","Tolerancia (±)",...(tem?["Temp. (°C)"]:[]),"Resultado","Responsable","Hora","Observaciones"]
-    :["Fecha","Punto verificado","Criterio","Resultado","Responsable","Hora","Observaciones"];
-  const filas=[];
-  vs.forEach(v=>{
-    const n=v.det.length||1, resp=U(v.usuario)?.nombre||"";
-    v.det.forEach((d,i)=>{
-      const pt=(e.pts||[])[i], ok=d.ok?"Conforme":"No conforme";
-      const comunes=i===0?`<td rowspan="${n}">${esc(resp)}</td><td rowspan="${n}">${esc(v.hora||"")}</td><td rowspan="${n}" class="rg-obs">${esc(v.obs||"")}</td>`:"";
-      const f=i===0?`<td rowspan="${n}" class="rg-f">${fmt(v.fecha)}</td>`:"";
+  const cab=num?["Fecha","Valor nominal (patrón)","Indicación","Error absoluto","Error relativo (%)","Tolerancia (±)",...(tem?["Temp. (°C)"]:[]),"Resultado","Responsable","Observaciones"]
+    :["Fecha","Punto verificado","Criterio","Resultado","Responsable","Observaciones"];
+  const w=num?[18.5,19,15,14,14,15,...(tem?[11]:[]),23,21]:[18.5,40,26,24,24];
+  const ncol=cab.length;
+  // verificaciones y períodos sin verificar, en orden de fecha
+  const items=[...d.vs.map(v=>({f:v.fecha+(v.hora||""),v})),...d.per.filter(x=>x.est==="falta").map(x=>({f:x.p.fin+"~",x}))].sort((a,b)=>a.f.localeCompare(b.f));
+  const tardeDe={}; d.per.filter(x=>x.est==="tarde").forEach(x=>{ tardeDe[x.f]=x.at; });
+  let par=false;
+  const cuerpo=items.map(it=>{
+    if(it.x) return `<tbody><tr><td colspan="${ncol}" class="au-falta">⚠ Sin verificación en ${esc(it.x.p.nombre)}${/\d{4}/.test(it.x.p.nombre)?"":" "+it.x.p.ini.slice(0,4)} · el plazo cerraba el ${fmt(it.x.p.fin)}</td></tr></tbody>`;
+    const v=it.v, det=v.det&&v.det.length?v.det:[{nom:"",ind:"",err:"",rel:"",ok:auOkV(v)}], n=det.length, resp=U(v.usuario)?.nombre||"";
+    const at=tardeDe[v.fecha]&&DB.verif.filter(x=>x.eq===e.id&&x.fecha<v.fecha).every(x=>x.fecha<periodoEime(e.freq,v.fecha).ini)?tardeDe[v.fecha]:0;
+    par=!par;
+    return `<tbody class="${par?"":"par"}">`+det.map((x,i)=>{
+      const pt=(e.pts||[])[i], res=`<span class="au-r ${x.ok?"ok":"no"}">${x.ok?"✔ Conforme":"✘ No conforme"}</span>`;
+      const f=i===0?`<td rowspan="${n}" class="au-f">${fmt(v.fecha)}${v.hora?`<small>${esc(v.hora)} h</small>`:""}${at?`<em>${at} d. de atraso</em>`:""}</td>`:"";
+      const com=i===0?`<td rowspan="${n}" class="au-resp">${esc(resp)}</td><td rowspan="${n}" class="au-obs">${esc(v.obs||"")||"—"}</td>`:"";
       if(num){
-        const tol=pt&&pt.tol!=null?"± "+nf(pt.tol,pt.tol<1?3:pt.tol<10?1:0):"—";
-        filas.push(`<tr class="${d.ok?"":"rg-no"}">${f}<td>${esc(d.nom)}</td><td>${esc(d.ind)}</td><td>${d.err===""?"—":nf(d.err,2)}</td><td>${d.rel===""?"—":nf(d.rel,2)}</td><td>${tol}</td>${tem?(i===0?`<td rowspan="${n}">${esc(v.temp||"")}</td>`:""):""}<td>${d.ok?"✔":"✘"} ${ok}</td>${comunes}</tr>`);
-      }else{
-        filas.push(`<tr class="${d.ok?"":"rg-no"}">${f}<td>${esc(d.nom)}</td><td>${esc(pt?pt.v:"")}</td><td>${d.ok?"✔":"✘"} ${d.ind||ok}</td>${comunes}</tr>`);
+        const tol=pt&&pt.tol!=null&&!isNaN(pt.tol)?"± "+nf(pt.tol,pt.tol<1?3:pt.tol<10?1:0):"—", m=x.ok?"":"mal";
+        return `<tr>${f}<td>${esc(x.nom)}</td><td class="${m}">${esc(x.ind)}</td><td class="${m}">${x.err===""||x.err==null?"—":nf(x.err,2)}</td><td class="${m}">${x.rel===""||x.rel==null?"—":nf(x.rel,2)}</td><td>${tol}</td>${tem?(i===0?`<td rowspan="${n}">${esc(v.temp||"—")}</td>`:""):""}<td>${res}</td>${com}</tr>`;
       }
-    });
-  });
-  const vacia=`<tr><td colspan="${cab.length}" class="rg-vacio">Sin verificaciones registradas en este período</td></tr>`;
-  const w=num?[15,18,20,16,16,16,...(tem?[12]:[]),21,22,10]:[15,26,20,22,26,10];
-  const cg=`<colgroup>${w.map(x=>`<col style="width:${x}mm">`).join("")}<col></colgroup>`;
-  return `<table class="rg-res">${cg}<thead><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.join("")||vacia}</tbody></table>`;
+      return `<tr>${f}<td>${esc(x.nom)}</td><td>${esc(pt?pt.v:"PASA")}</td><td>${x.ind&&!/^(PASA|NO PASA)$/i.test(x.ind)?esc(x.ind)+" ":""}${res}</td>${com}</tr>`;
+    }).join("")+`</tbody>`;
+  }).join("");
+  return `<table class="au-res"><colgroup>${w.map(x=>`<col style="width:${x}mm">`).join("")}<col></colgroup>
+    <thead><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr></thead>${cuerpo||`<tbody><tr><td colspan="${ncol}" class="au-vacio">Sin verificaciones registradas en este período</td></tr></tbody>`}</table>`;
 }
+function regPie(extra){ return `<div class="au-pie"><span>${REG_COD.codigo} · Registro digital desde ${fmt(RUTA_INICIO)}${extra?" · "+extra:""}</span><span>Emitido el ${fmt(hoyS())} · Corral Lab</span></div>`; }
 function regHoja(e,anio){
-  const vs=DB.verif.filter(v=>v.eq===e.id&&(anio==="todo"||String(v.fecha).startsWith(anio)))
-    .sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))||String(a.hora||"").localeCompare(String(b.hora||"")));
-  const no=vs.filter(v=>v.cumple===false||v.det.some(d=>!d.ok)).length, resp=U(e.resp)?.nombre||"Sin asignar";
+  const rg=auRango(anio), d=audEq(e,rg), resp=U(e.resp)?.nombre||"Sin asignar";
   const frec=e.freq?e.freq[0].toUpperCase()+e.freq.slice(1):"";
-  return `<section class="rg-hoja">
-    <table class="rg-cab"><tr><td class="rg-cod" rowspan="3">${esc(e.eime||"EIME")}</td>
-      <td class="rg-t1">REGISTRO</td><td>Código: ${REG_COD.codigo}</td></tr>
-      <tr><td class="rg-t2" rowspan="2">VERIFICACIÓN DE EIME</td><td>Versión: ${REG_COD.version}</td></tr>
-      <tr><td>Fecha: ${REG_COD.fecha}</td></tr></table>
-    <div class="rg-dos">
-      ${regCaja("IDENTIFICACIÓN",[["Descripción",e.desc||e.n],["Marca",e.marca],["Modelo",e.modelo],["Lote",e.lote],["Nº de serie",e.serie],
+  const no=d.vs.filter(v=>!auOkV(v)).length, cat=AU_EST[d.cat];
+  const fuera=e.estado&&e.estado!=="activo"?(e.estado==="baja"?"Dado de baja":"Bloqueado"):"";
+  const ultTxt=d.ult?`${fmt(d.ult.fecha)} · ${d.ultOk?"Conforme":"No conforme"}`:e.ult?`${fmt(e.ult)} · planilla anterior`:"Sin registros";
+  const plazos=d.per.length?`${d.ok} de ${d.per.length} a tiempo${d.tarde?` · ${d.tarde} con atraso`:""}${d.falta?` · ${d.falta} sin verificar`:""}`:"Sin períodos cerrados";
+  return `<section class="au-hoja"><div class="au-cuerpo">
+    <header class="au-head"><div class="au-cod"><span>Código EIME</span><b>${esc(e.eime&&e.eime!=="—"?e.eime:"—")}</b></div>
+      <div class="au-titulo"><span>Registro</span><h1>Verificación de EIME</h1><p>${esc(e.n)}${e.desc&&e.desc!==e.n?" · "+esc(e.desc):""}</p></div>
+      <table class="au-ctl"><tr><th>Código</th><td>${REG_COD.codigo}</td></tr><tr><th>Versión</th><td>${REG_COD.version}</td></tr><tr><th>Fecha</th><td>${REG_COD.fecha}</td></tr></table></header>
+    <div class="au-estado"><div class="au-chip c-${d.cat}"><span style="color:inherit;opacity:.8">Estado hoy</span>${fuera||cat.t}</div>
+      <div><span>Última verificación</span><b style="color:${d.ult&&!d.ultOk?"var(--no)":"inherit"}">${ultTxt}</b></div>
+      <div><span>Próximo vencimiento</span><b>${d.sig?fmt(d.sig):"—"}</b></div>
+      <div><span>Plazos del período</span><b>${plazos}</b></div></div>
+    <div class="au-dos">
+      ${regCaja("Identificación",[["Descripción",e.desc||e.n],["Marca",e.marca],["Modelo",e.modelo],["Lote",e.lote],["Nº de serie",e.serie],
         ["Código EIME",e.eime],["Rango",e.rango],["Resolución",e.res],["Frecuencia de verificación",frec],["IT para verificación",e.it],["Responsable",resp]])}
-      ${regCaja("TRAZABILIDAD DE LA VERIFICACIÓN",[["Patrón utilizado",e.patron],["Código patrón",e.cpatron],["Certificado Nº",e.cert],["Trazabilidad",e.traz]])}
+      ${regCaja("Trazabilidad de la verificación",[["Patrón utilizado",e.patron],["Código patrón",e.cpatron],["Certificado Nº",e.cert],["Trazabilidad",e.traz]])}
     </div>
-    <div class="rg-tit rg-tit2">RESULTADOS ${anio==="todo"?"· TODO EL HISTORIAL":"AÑO "+anio}</div>
-    ${regTabla(e,vs)}
-    <div class="rg-resumen">Verificaciones en el período: <b>${vs.length}</b> · No conformes: <b>${no}</b>${e.estado&&e.estado!=="activo"?` · Estado del equipo: <b>${e.estado==="baja"?"Dado de baja":"Bloqueado"}</b>`:""}</div>
-    <div class="rg-firmas"><div><span></span>Verificado por</div><div><span></span>Revisado por (auditor)</div><div><span></span>Fecha de revisión</div></div>
-    <div class="rg-pie">Registro digital desde ${fmt(RUTA_INICIO)} · Emitido el ${fmt(hoyS())} · Corral Lab</div>
-  </section>`;
+    <div class="au-sec"><h2>Resultados · ${esc(rg.txt)}</h2><small>Verificaciones: <b>${d.vs.length}</b> · No conformes: <b style="color:${no?"var(--no)":"inherit"}">${no}</b>${d.falta?` · Períodos sin verificar: <b style="color:var(--wa)">${d.falta}</b>`:""}</small></div>
+    ${regTabla(e,d)}
+    ${fuera?`<p class="au-nota"><b>${fuera}</b>${e.fQ?" el "+esc(e.fQ):""}${e.motQ?" — "+esc(e.motQ):""}${e.porQ?" ("+esc(e.porQ)+")":""}</p>`:""}
+    </div>${regPie(e.eime&&e.eime!=="—"?e.eime:e.n)}</section>`;
 }
-function regAbrir(){
-  const sel=$("#regEq").value, anio=$("#regAnio").value;
+/* portada: resumen gráfico de todos los equipos al día de corte */
+function regResumen(lista,anio){
+  const rg=auRango(anio), hoy=hoyS();
+  const D=lista.map(e=>audEq(e,rg)), A=D.filter(d=>d.cat!=="inactivo"), N=A.length;
+  const fuera=DB.equipos.filter(e=>!activoEq(e)).length;
+  const c=k=>A.filter(d=>d.cat===k).length;
+  const conReg=A.filter(d=>d.ult), conf=conReg.filter(d=>d.ultOk).length, noconf=conReg.length-conf;
+  const pOk=A.reduce((s,d)=>s+d.ok,0), pTa=A.reduce((s,d)=>s+d.tarde,0), pFa=A.reduce((s,d)=>s+d.falta,0), pT=pOk+pTa+pFa;
+  const segEst=["aldia","programado","porverif","vencido"].map(k=>({l:AU_EST[k].t,c:AU_EST[k].c,v:c(k)}));
+  const segRes=[{l:"Conforme",c:AU_C.ok,v:conf},{l:"No conforme",c:AU_C.no,v:noconf},{l:"Sin registros",c:"#C3CCD4",v:N-conReg.length}];
+  // verificaciones por mes
+  const meses=auMeses(rg.desde,rg.hasta);
+  const vm=meses.map(ym=>A.flatMap(d=>d.vs).filter(v=>v.fecha.startsWith(ym)));
+  const fm=meses.map(ym=>A.reduce((s,d)=>s+d.per.filter(x=>x.est==="falta"&&x.p.fin.startsWith(ym)).length,0));
+  const colMes=auColumnas(meses.map(auMes),[{n:"Conformes",c:AU_C.ok,v:vm.map(L=>L.filter(auOkV).length)},{n:"No conformes",c:AU_C.no,v:vm.map(L=>L.filter(v=>!auOkV(v)).length)},{n:"Sin verificar",c:AU_C.wa,v:fm}],{w:330,h:150,bw:34});
+  // por responsable
+  const R={}; A.forEach(d=>{ const k=d.e.resp||"_"; (R[k]=R[k]||[]).push(d); });
+  const filasR=Object.entries(R).map(([k,L])=>({k,L,n:L.length})).sort((a,b)=>b.n-a.n);
+  const maxR=Math.max(1,...filasR.map(x=>x.n));
+  const barR=auBarras(filasR.map(({k,L,n})=>({l:k==="_"?"Sin asignar":(U(k)?.nombre||k),der:`${auPct(L.filter(d=>d.cat==="aldia").length,n)} %`,
+    segs:["aldia","programado","porverif","vencido"].map(s=>({v:L.filter(d=>d.cat===s).length,c:AU_EST[s].c}))})),maxR,{lw:"28mm",rw:"10mm"});
+  // requiere atención
+  const alertas=[]; A.forEach(d=>{ const r=U(d.e.resp)?.nombre||"Sin asignar";
+    if(d.cat==="vencido") alertas.push({s:0,d,c:AU_C.no,t:`Verificación vencida (cerraba el ${fmt(periodoEime(d.e.freq,hoy).fin)})`,r});
+    if(d.ult&&!d.ultOk) alertas.push({s:1,d,c:AU_C.no,t:`Última verificación no conforme (${fmt(d.ult.fecha)})${d.ult.obs?" — "+d.ult.obs:""}`,r});
+    if(d.falta) alertas.push({s:2,d,c:AU_C.wa,t:`${d.falta} período${d.falta>1?"s":""} sin verificar`,r});
+    if(d.cat==="porverif") alertas.push({s:3,d,c:AU_C.wa,t:`Ventana abierta: vence el ${fmt(periodoEime(d.e.freq,hoy).fin)}`,r}); });
+  alertas.sort((a,b)=>a.s-b.s||a.d.e.n.localeCompare(b.d.e.n));
+  const MAXA=11, tabA=alertas.length?`<table class="au-tab"><thead><tr><th style="width:34%">Equipo</th><th>Situación</th><th style="width:22%">Responsable</th></tr></thead><tbody>${alertas.slice(0,MAXA).map(a=>
+      `<tr><td><span class="au-dot" style="background:${a.c}"></span><b>${esc(a.d.e.n)}</b>${a.d.e.eime&&a.d.e.eime!=="—"?` <span style="color:var(--mute)">· ${esc(a.d.e.eime)}</span>`:""}</td><td>${esc(a.t)}</td><td>${esc(a.r)}</td></tr>`).join("")}</tbody></table>
+      ${alertas.length>MAXA?`<p class="au-mas">Y ${alertas.length-MAXA} situación${alertas.length-MAXA>1?"es":""} más: ver la hoja de cada equipo.</p>`:""}`
+    :`<p style="font-size:8.4pt;color:var(--ok);font-weight:700">✔ Ningún equipo requiere atención al día de corte.</p>`;
+  return `<section class="au-hoja"><div class="au-cuerpo">
+    <div class="au-band"><div><span>Registro ${REG_COD.codigo} · Verificación de EIME</span><h1>Resumen de verificación de equipos</h1><p>Corte al ${fmt(hoy)} · ${esc(rg.txt)} · Registro digital desde ${fmt(RUTA_INICIO)}</p></div>
+      <div class="big"><b>${N}</b><small>equipos activos</small></div></div>
+    <div class="au-kpis">
+      <div class="au-kpi" style="--c:${AU_C.az}"><span>Equipos activos</span><b>${N}</b><p>${fuera?`${fuera} fuera de servicio (baja o bloqueo)`:"Todos operativos"}</p></div>
+      <div class="au-kpi" style="--c:${AU_C.ok}"><span>Al día</span><b>${c("aldia")}<small> / ${N}</small></b><p>${auPct(c("aldia"),N)} % verificado en su período actual</p></div>
+      <div class="au-kpi" style="--c:${noconf?AU_C.no:AU_C.ok}"><span>Conformes</span><b>${conf}<small> / ${conReg.length}</small></b><p>${noconf?`${noconf} no conforme${noconf>1?"s":""} en la última verificación`:"Todas las últimas verificaciones conformes"}</p></div>
+      <div class="au-kpi" style="--c:${pT&&pOk/pT<.9?AU_C.wa:AU_C.ok}"><span>Plazos cumplidos</span><b>${pT?auPct(pOk,pT)+" %":"—"}</b><p>${pT?`${pOk} a tiempo · ${pTa} con atraso · ${pFa} sin verificar`:"Aún no cierra ningún período"}</p></div>
+    </div>
+    <div class="au-graf">
+      <div class="au-g"><h4>Estado al día de corte</h4><div class="au-dona">${auDona(segEst,auPct(c("aldia"),N)+"%","al día")}${auLeyenda(segEst,true)}</div></div>
+      <div class="au-g"><h4>Resultado de la última verificación</h4><div class="au-dona">${auDona(segRes,auPct(conf,N)+"%","conformes")}${auLeyenda(segRes,true)}</div></div>
+      <div class="au-g"><h4>Verificaciones por mes</h4>${colMes}<ul class="au-ley fila"><li><i style="background:${AU_C.ok}"></i>Conformes</li><li><i style="background:${AU_C.no}"></i>No conformes</li><li><i style="background:${AU_C.wa}"></i>Períodos sin verificar</li></ul></div>
+      <div class="au-g"><h4>Estado por responsable</h4>${barR}<ul class="au-ley fila" style="margin-top:1.6mm">${["aldia","programado","porverif","vencido"].map(k=>`<li><i style="background:${AU_EST[k].c}"></i>${AU_EST[k].t}</li>`).join("")}</ul></div>
+    </div>
+    <div class="au-g"><h4>Requiere atención</h4>${tabA}</div>
+    </div>${regPie("Resumen")}</section>`;
+}
+function regAbrirCon(sel,anio){
   const lista=sel==="todos"?DB.equipos.filter(e=>(e.estado||"activo")==="activo"):DB.equipos.filter(e=>e.id===sel);
   if(!lista.length){ toast("No hay equipos para imprimir","!"); return; }
-  regCerrar();
-  const ov=document.createElement("div"); ov.id="printov";
-  ov.innerHTML=`<div class="rg-bar"><b>Hoja de auditoría · ${lista.length} equipo${lista.length>1?"s":""}</b>
-      <span><button class="btn sm" data-act="regImprimir">Imprimir / guardar PDF</button> <button class="btn ghost sm" data-act="regCerrar">Cerrar</button></span></div>
-    <div class="rg-papel">${lista.map(e=>regHoja(e,anio)).join("")}</div>`;
-  document.body.appendChild(ov); document.body.classList.add("rg-on"); ov.scrollTop=0;
+  const hojas=(sel==="todos"?regResumen(lista,anio):"")+lista.map(e=>regHoja(e,anio)).join("");
+  const nom=sel==="todos"?`EIME ${anio==="todo"?"historial":anio} – corte ${fmt(hoyS())}`:`EIME ${lista[0].eime&&lista[0].eime!=="—"?lista[0].eime:lista[0].n} – ${fmt(hoyS())}`;
+  audAbrir(`Hoja de auditoría EIME · ${lista.length} equipo${lista.length>1?"s":""}`,nom,hojas);
 }
-function regCerrar(){ const o=$("#printov"); if(o) o.remove(); document.body.classList.remove("rg-on"); }
+function regAbrir(){ regAbrirCon($("#regEq").value,$("#regAnio").value); }
 function vRegistroImprimible(){
   const an=regAnios(), ya=String(new Date().getFullYear());
   return `<div class="rg-panel"><h3>Hoja de auditoría imprimible</h3>
-    <p>Mismo formato del registro RC-SGI-06-02: identificación, trazabilidad y resultados. Una hoja por equipo, lista para imprimir o guardar como PDF.</p>
+    <p>Formato del registro RC-SGI-06-02: identificación, trazabilidad y resultados, una hoja por equipo. Con «Todos los equipos» parte con una página de resumen gráfico al día de corte. Se imprime o se guarda como PDF, o se descarga como HTML.</p>
     <div class="rg-sel"><div><label class="fl" for="regEq">Equipo</label><select class="inp" id="regEq"><option value="todos">Todos los equipos activos</option>
       ${DB.equipos.map(e=>`<option value="${e.id}">${esc(e.n)}${e.eime?" · "+esc(e.eime):""}</option>`).join("")}</select></div>
       <div><label class="fl" for="regAnio">Período</label><select class="inp" id="regAnio">${(an.includes(ya)?an:[ya,...an]).map(a=>`<option value="${a}">Año ${a}</option>`).join("")}<option value="todo">Todo el historial</option></select></div></div>
     <button class="btn sm" data-act="regAbrir">Ver hoja de auditoría</button></div>`;
 }
-const RACT={ regAbrir, regCerrar, regImprimir(){ window.print(); } };
+
+/* ====================== 5S ====================== */
+function a5Nivel(zid,sid,hasta){ sid=sid||"";
+  const ok=new Set(evid5().filter(e=>e.zona===zid&&(e.sub||"")===sid&&e.ver==="APROBADO"&&e.s>0&&(!hasta||e.fecha<=hasta)).map(e=>e.s));
+  let n=0; while(ok.has(n+1)) n++; return n; }
+const a5Zona=(pl,z,hasta)=>Math.max(...eUnidades(pl,z).map(x=>a5Nivel(z.id,x.sid,hasta)));
+function a5Datos(){
+  const hoy=hoyS(), P=planosDB().filter(p=>p.zonas.length);
+  const ev=evid5().filter(e=>e.ver==="APROBADO"&&e.s>0);
+  const ini=ev.reduce((m,e)=>e.fecha&&e.fecha<m?e.fecha:m,RUTA_INICIO);
+  const meses=auMeses(ini,hoy), cortes=meses.map(ym=>{ const f=auFinMes(ym); return f<hoy?f:hoy; }), mesHoy=hoy.slice(0,7);
+  const areas=P.map(pl=>{
+    const zs=pl.zonas.map(z=>({z,nv:a5Zona(pl,z),subs:subzonasDe(pl.id,z.id).length,resp:z.resp?U(z.resp):null,
+      ult:eUnidades(pl,z).map(x=>eUltimaFecha(z.id,x.sid)).reduce((a,b)=>b>a?b:a,"")}));
+    const n=zs.length, suma=zs.reduce((s,x)=>s+x.nv,0);
+    const serie=cortes.map(f=>{ const s=pl.zonas.reduce((t,z)=>t+a5Zona(pl,z,f),0); return n?s/(5*n)*100:0; });
+    const zIds=new Set(pl.zonas.map(z=>z.id));
+    return {pl,zs,n,con:zs.filter(x=>x.nv>0).length,suma,av:n?suma/(5*n)*100:0,prom:n?suma/n:0,serie,
+      evMes:ev.filter(e=>zIds.has(e.zona)&&e.fecha.startsWith(mesHoy)).length,evTot:ev.filter(e=>zIds.has(e.zona)).length,
+      dist:[0,1,2,3,4,5].map(k=>zs.filter(x=>x.nv===k).length)};
+  });
+  const N=areas.reduce((s,a)=>s+a.n,0), S=areas.reduce((s,a)=>s+a.suma,0);
+  const serie=cortes.map((_,i)=>N?areas.reduce((s,a)=>s+a.serie[i]*a.n,0)/N:0);
+  return {hoy,meses,areas,N,con:areas.reduce((s,a)=>s+a.con,0),av:N?S/(5*N)*100:0,prom:N?S/N:0,serie,
+    dist:[0,1,2,3,4,5].map(k=>areas.reduce((s,a)=>s+a.dist[k],0)),evMes:areas.reduce((s,a)=>s+a.evMes,0),evTot:areas.reduce((s,a)=>s+a.evTot,0)};
+}
+const a5Pct=v=>Math.round(v)+" %";
+function a5ColAvance(meses,serie,w,h){
+  return auColumnas(meses.map(auMes),[{n:"Avance",c:"#6F4FC6",v:serie},{n:"Falta",c:"#E7E2F5",v:serie.map(v=>100-v)}],
+    {pct:true,w:w||330,h:h||112,bw:30,etq:i=>a5Pct(serie[i]),etqY:i=>serie[i]}); }
+function a5LeyNiv(){ return `<ul class="au-ley fila">${AU_NV.map((c,k)=>`<li><i style="background:${c};${k?"":"border:.2mm solid #C9D1D8"}"></i>${k?k+"S":"Sin 5S"}</li>`).join("")}</ul>`; }
+function a5Mapa(pl){
+  const gid="aug"+String(pl.id).replace(/[^\w-]/g,"");
+  const pts=[]; (pl.contorno||[]).forEach(p=>pts.push(p));
+  pl.zonas.forEach(z=>{ if(z.tipo==="rect"){ pts.push({x:z.x,y:z.y},{x:z.x+z.w,y:z.y+z.h}); } else if(z.tipo==="circ"){ pts.push({x:z.cx-z.r,y:z.cy-z.r},{x:z.cx+z.r,y:z.cy+z.r}); } else (z.pts||[]).forEach(p=>pts.push(p)); });
+  const ok=pts.filter(p=>p&&isFinite(p.x)&&isFinite(p.y));
+  let x0=Math.max(0,Math.min(...ok.map(p=>p.x))-24), y0=Math.max(0,Math.min(...ok.map(p=>p.y))-24), x1=Math.min(900,Math.max(...ok.map(p=>p.x))+24), y1=Math.min(600,Math.max(...ok.map(p=>p.y))+24);
+  if(!ok.length||x1-x0<100||y1-y0<80){ x0=0; y0=0; x1=900; y1=600; }
+  const vb=`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}`;
+  let h=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="${gid}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E7ECF0" stroke-width="1"/></pattern></defs>
+    <rect width="900" height="600" fill="#FBFCFD"/><rect width="900" height="600" fill="url(#${gid})"/>`;
+  if(pl.contorno) h+=`<polygon points="${zPts(pl.contorno)}" fill="none" stroke="#9AA7B2" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const F='font-family="Segoe UI,Arial,sans-serif" text-anchor="middle"';
+  pl.zonas.forEach(z=>{
+    const nv=a5Zona(pl,z), cz=zCentro(z), subs=eUnidades(pl,z).slice(1);
+    const at=nv?`fill="${AU_NV[nv]}" stroke="#4B2CA3" stroke-width="1.6"`:`fill="#fff" stroke="#9AA7B2" stroke-width="1.4" stroke-dasharray="6 4"`;
+    let sh;
+    if(z.tipo==="rect") sh=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="8" ${at}/>`;
+    else if(z.tipo==="circ") sh=`<circle cx="${z.cx}" cy="${z.cy}" r="${z.r}" ${at}/>`;
+    else sh=`<polygon points="${zPts(z.pts)}" stroke-linejoin="round" ${at}/>`;
+    const tc=nv>=4?"#fff":"#1B2430";
+    const dots=subs.slice(0,8).map((s,i)=>{ const k=a5Nivel(z.id,s.sid), dx=(i-(Math.min(subs.length,8)-1)/2)*11;
+      return `<circle cx="${cz.x+dx}" cy="${cz.y+21}" r="4" fill="${k?AU_NV[Math.max(3,k)]:"#fff"}" stroke="${k?"#fff":"#8E9BA6"}" stroke-width="1.2"/>`; }).join("");
+    h+=`${sh}<text x="${cz.x}" y="${cz.y-5}" font-size="12.5" font-weight="700" fill="${tc}" ${F}>${esc(z.n)}</text>
+      <text x="${cz.x}" y="${cz.y+10}" font-size="10.5" font-weight="${nv?700:500}" fill="${nv?tc:"#7A8794"}" ${F}>${nv?`⚑ ${nv}S`:"Sin 5S"}</text>${dots}`;
+  });
+  return h+"</svg>";
+}
+const a5Niv=nv=>`<span class="au-niv">${[1,2,3,4,5].map(k=>`<i class="${k<=nv?"on":""}" style="${k<=nv?`background:${AU_NV[Math.max(2,nv)]}`:""}">${k<=nv?k:""}</i>`).join("")}</span>`;
+function a5Portada(D){
+  const segD=D.dist.map((v,k)=>({l:k?k+"S":"Sin 5S",c:AU_NV[k],v})).reverse();
+  const filas=D.areas.slice().sort((a,b)=>b.av-a.av);
+  const barrasRel=`<div class="au-hb" style="--lw:34mm;--rw:12mm">${filas.map(a=>`<div class="au-hbr"><span class="l">${esc(a.pl.nombre)}</span><span class="b">${[5,4,3,2,1,0].map(k=>a.dist[k]?`<i style="width:${(a.dist[k]/a.n*100).toFixed(2)}%;background:${AU_NV[k]};color:${k>=3?"#fff":"#3A2A70"}">${a.dist[k]/a.n>.07?a.dist[k]:""}</i>`:"").join("")}</span><span class="d">${a5Pct(a.av)}</span></div>`).join("")}</div>`;
+  const mejor=filas[0], peor=filas[filas.length-1];
+  return `<section class="au-hoja"><div class="au-cuerpo">
+    <div class="au-band s5"><div><span>Programa 5S · Informe para auditor</span><h1>Estatus 5S del laboratorio</h1><p>Corte al ${fmt(D.hoy)} · ${D.areas.length} áreas · ${D.N} zonas en los planos</p></div>
+      <div class="big"><b>${a5Pct(D.av)}</b><small>avance hacia 5S en todas las zonas</small></div></div>
+    <div class="au-kpis">
+      <div class="au-kpi" style="--c:#5A38B5"><span>Zonas con alguna S</span><b>${D.con}<small> / ${D.N}</small></b><p>${auPct(D.con,D.N)} % de las zonas ya partió</p></div>
+      <div class="au-kpi" style="--c:#7050C8"><span>Avance 5S</span><b>${a5Pct(D.av)}</b><p>Falta ${a5Pct(100-D.av)} para tener todas las zonas en 5S</p></div>
+      <div class="au-kpi" style="--c:${AU_C.az}"><span>Nivel promedio</span><b>${nf(D.prom,1)}<small> S</small></b><p>Promedio de todas las zonas, incluidas las que no parten</p></div>
+      <div class="au-kpi" style="--c:${AU_C.ok}"><span>Evidencias aprobadas</span><b>${D.evMes}<small> este mes</small></b><p>${D.evTot} en total desde el inicio</p></div>
+    </div>
+    <div class="au-graf">
+      <div class="au-g"><h4>Zonas por nivel alcanzado</h4><div class="au-dona">${auDona(segD,auPct(D.con,D.N)+"%","con alguna S")}${auLeyenda(segD,true)}</div></div>
+      <div class="au-g"><h4>Avance global mes a mes</h4>${a5ColAvance(D.meses,D.serie)}<p class="au-mas">Avance = suma de las S logradas ÷ (5 × ${D.N} zonas). Gris: lo que falta.</p></div>
+      <div class="au-g ancho"><h4>Avance por área</h4>${barrasRel}<div style="margin-top:1.8mm">${a5LeyNiv()}</div></div>
+    </div>
+    <div class="au-g"><h4>Resumen por área</h4><table class="au-tab"><thead><tr><th>Área</th><th class="n">Zonas</th><th class="n">Con 5S</th><th class="n">Nivel prom.</th><th class="n">Avance</th><th class="n">Falta</th><th class="n">Evid. del mes</th></tr></thead>
+      <tbody>${filas.map(a=>`<tr><td><b>${esc(a.pl.nombre)}</b></td><td class="n">${a.n}</td><td class="n">${a.con}</td><td class="n">${nf(a.prom,1)}</td><td class="n"><b>${a5Pct(a.av)}</b></td><td class="n">${a5Pct(100-a.av)}</td><td class="n">${a.evMes}</td></tr>`).join("")}</tbody></table>
+      ${mejor&&peor&&mejor!==peor?`<p class="au-mas">Área más avanzada: <b>${esc(mejor.pl.nombre)}</b> (${a5Pct(mejor.av)}). Más rezagada: <b>${esc(peor.pl.nombre)}</b> (${a5Pct(peor.av)}).</p>`:""}</div>
+    </div><div class="au-pie"><span>Programa 5S · Resumen general</span><span>Emitido el ${fmt(D.hoy)} · Corral Lab</span></div></section>`;
+}
+function a5TablaZonas(zs){
+  const t=L=>`<table class="au-tab au-tz"><thead><tr><th>Zona</th><th>Responsable</th><th>Nivel</th><th class="n">Últ. evidencia</th></tr></thead>
+    <tbody>${L.map(x=>`<tr><td><b>${esc(x.z.n)}</b>${x.subs?`<small> · ${x.subs} gav.</small>`:""}</td><td>${x.resp?`<span class="au-dot" style="background:${col5(x.resp.id)}"></span>${esc(primer(x.resp.nombre))}`:`<span style="color:var(--mute)">Sin asignar</span>`}</td>
+      <td style="white-space:nowrap">${a5Niv(x.nv)} <b>${x.nv?x.nv+"S":"—"}</b></td><td class="n">${x.ult?fmt(x.ult):"—"}</td></tr>`).join("")}</tbody></table>`;
+  if(zs.length<=8) return t(zs);
+  const m=Math.ceil(zs.length/2); return `<div class="au-tz2">${t(zs.slice(0,m))}${t(zs.slice(m))}</div>`;
+}
+function a5Area(a,D){
+  const zs=a.zs.slice().sort((x,y)=>y.nv-x.nv||String(x.z.n).localeCompare(String(y.z.n),"es",{numeric:true}));
+  const prev=a.serie.length>1?a.serie[a.serie.length-2]:0, dif=a.av-prev;
+  return `<section class="au-hoja"><div class="au-cuerpo">
+    <header class="au-head" style="grid-template-columns:31mm 1fr 46mm"><div class="au-cod" style="background:#5A38B5"><span>Avance 5S</span><b>${a5Pct(a.av)}</b></div>
+      <div class="au-titulo"><span style="color:#5A38B5">Programa 5S · Área</span><h1>${esc(a.pl.nombre)}</h1><p>${a.n} zonas · ${a.con} con alguna S · nivel promedio ${nf(a.prom,1)} S</p></div>
+      <table class="au-ctl"><tr><th>Corte</th><td>${fmt(D.hoy)}</td></tr><tr><th>Falta</th><td>${a5Pct(100-a.av)}</td></tr><tr><th>Avance del mes</th><td>${dif>=0?"+":""}${nf(dif,1)} pts</td></tr></table></header>
+    <div class="au-mapa">${a5Mapa(a.pl)}</div>
+    <div style="margin-bottom:2.4mm">${a5LeyNiv()}</div>
+    <div class="au-fila5">
+      <div class="au-g"><h4>Avance mes a mes</h4>${a5ColAvance(D.meses,a.serie,330,104)}<p class="au-mas">Falta <b>${a5Pct(100-a.av)}</b> para que las ${a.n} zonas lleguen a 5S.</p></div>
+      <div class="au-g"><h4>Zonas por nivel</h4>${auBarras([5,4,3,2,1,0].map(k=>({l:k?k+"S":"Sin 5S",der:String(a.dist[k]),segs:[{v:a.dist[k],c:k?AU_NV[k]:"#C9D1D8",t:""}]})),Math.max(1,...a.dist),{lw:"12mm",rw:"8mm"})}</div>
+    </div>
+    <div class="au-sec"><h2>Detalle de zonas</h2><small>Nivel = última S seguida aprobada (zona o su mejor gaveta/rincón)</small></div>
+    ${a5TablaZonas(zs)}
+    </div><div class="au-pie"><span>Programa 5S · ${esc(a.pl.nombre)}</span><span>Emitido el ${fmt(D.hoy)} · Corral Lab</span></div></section>`;
+}
+function aud5sAbrir(){
+  const D=a5Datos(); if(!D.areas.length){ toast("Aún no hay planos de zonas","!"); return; }
+  audAbrir(`Informe 5S para auditor · ${D.areas.length} áreas`,`Estatus 5S – corte ${fmt(D.hoy)}`,a5Portada(D)+D.areas.map(a=>a5Area(a,D)).join(""));
+}
+function aud5sPanel(){
+  return `<div class="rg-panel"><h3>Informe 5S para auditor</h3>
+    <p>Una portada con el resumen por áreas y, por cada área, su plano con el nivel 5S de cada zona, el avance mes a mes y cuánto falta. Se imprime o se guarda como PDF, o se descarga como HTML.</p>
+    <button class="btn sm" data-act="aud5s">Ver informe 5S</button></div>`;
+}
+const RACT={ regAbrir, regCerrar, regImprimir(){ window.print(); }, regHtml(){ audHtml(); },
+  regTodo(){ regAbrirCon("todos",String(new Date().getFullYear())); }, aud5s(){ aud5sAbrir(); } };
+
 
 /* ====================== 5S CON FOTOS Y JUEZ (Haiku) ====================== */
 const S5=[
@@ -3675,7 +4006,7 @@ function eEime(){
   L.sort((a,b)=>ord[a.st.k]-ord[b.st.k]||diffDias(vence(a.e))-diffDias(vence(b.e)));
   const fila=({e,st})=>{ const o=e.resp?U(e.resp):null, d=st.d, t=st.k==="ok"?"":d<0?`${Math.abs(d)} d. de atraso`:d===0?"vence hoy":`vence en ${d} d.`;
     return `<div class="esrow"><span class="nm"><b>${esc(e.n)}</b><span>${o?esc(primer(o.nombre)):"Sin asignar"}${t?" · "+t:""}</span></span><span class="st pill ${st.k}">${st.t}</span></div>`; };
-  return `<p class="esresumen"><b>${n("ok")}</b> de <b>${L.length}</b> equipos al día${n("warn")?` · <b>${n("warn")}</b> por verificar`:""}${n("bad")?` · <b class="mal">${n("bad")}</b> vencido${n("bad")===1?"":"s"}`:""}</p>
+  return `<div class="esinf"><button class="btn ghost sm" data-act="regTodo">${ic("doc",15)} Informe EIME para auditor</button></div><p class="esresumen"><b>${n("ok")}</b> de <b>${L.length}</b> equipos al día${n("warn")?` · <b>${n("warn")}</b> por verificar`:""}${n("bad")?` · <b class="mal">${n("bad")}</b> vencido${n("bad")===1?"":"s"}`:""}</p>
     <div class="eslista">${L.map(fila).join("")}</div>`;
 }
 
@@ -3689,7 +4020,7 @@ function e5S(){
   const act=todas.filter(x=>x.nv>=1), por=[1,2,3,4,5].map(k=>[k,act.filter(x=>x.nv===k).length]).filter(a=>a[1]);
   const resumen=`<div class="esresumen"><p><b>${act.length}</b> de <b>${todas.length}</b> áreas tienen alguna S${act.length?"":". Aún no parte nadie"}</p>
     ${por.length?`<div class="eschips">${por.map(([k,c])=>`<span class="eschip"><i style="--n:${k}"></i>${k}S <b>${c}</b></span>`).join("")}</div>`:""}</div>`;
-  return `${resumen}
+  return `<div class="esinf"><button class="btn ghost sm" data-act="aud5s">${ic("doc",15)} Informe 5S para auditor</button></div>${resumen}
     <div class="ptabs">${P.map(p=>`<button data-act="esPlano" data-id="${p.id}" aria-pressed="${p.id===ePlano}">${esc(p.nombre)}</button>`).join("")}</div>
     <div class="zcard"><div class="zcanvas">${eMapa(pl)}</div></div>
     <div class="trley"><span><i class="lb"></i>Sin 5S</span>${[1,2,3,4,5].map(k=>`<span><i class="esn" style="--n:${k}"></i>${k}S</span>`).join("")}</div>
@@ -3769,6 +4100,7 @@ const primer=n=>String(n||"").split(" ")[0];
 /* ====================== ÍCONOS ====================== */
 const ICO={
   flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  eime:`<path d="M9 3v5.5L4.8 16.8A2.4 2.4 0 0 0 6.9 20.5h10.2a2.4 2.4 0 0 0 2.1-3.7L15 8.5V3"/><path d="M7.5 3h9M7 14h10"/>`,
  cinco:`<path d="M4 20V9m5 11V4m5 16v-7m5 7V7"/>`,
@@ -4557,7 +4889,7 @@ function vAjustes(){
   }else if(ajTab==="equipos"){
     cuerpo=vEquiposAdmin();
   }else if(ajTab==="zonas"){
-    cuerpo=vZonas();
+    cuerpo=aud5sPanel()+vZonas();
   }else if(ajTab==="rincones"){
     cuerpo=vRincones(yo());
   }else if(ajTab==="premios"){
@@ -4713,7 +5045,7 @@ function vExpBody(){ const f=filasExport();
   <div id="expRes"></div>
   <div class="tblwrap"><table><thead><tr>${HEAD.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
     <tbody>${f.map(r=>`<tr>${r.map((c,i)=>`<td class="${[4,5,6].includes(i)?"num":""}">${c===""?"—":esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-  <div class="note">En la versión publicada, «Generar Excel» arma el .xlsx del registro RC-SGI-06-02 (una hoja por equipo) y deja el enlace aquí. En esta vista previa solo se puede copiar la tabla.</div>`;
+  <div class="note">En la versión publicada, «Generar Excel» arma el .xlsx del registro RC-SGI-06-02: una pestaña «Resumen» al inicio, con indicadores, gráficos y un vínculo a cada equipo, y una hoja por equipo. Deja el enlace aquí. En esta vista previa solo se puede copiar la tabla.</div>`;
 }
 
 /* ====================== EQUIPOS EIME (ADMINISTRADOR) ====================== */
