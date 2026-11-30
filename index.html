@@ -769,8 +769,9 @@ td.num{font-family:var(--f-mono);text-align:right}
 .pz-chk li{display:flex;gap:6px;align-items:baseline}
 .pz-chk li span{font-weight:800;color:var(--fg-mute);width:12px}
 .pz-chk li.ok span{color:var(--st-contenta)}
-.pz-chk li[data-act]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:0 -4px}.pz-chk li[data-act]:hover{background:rgba(0,0,0,.04)}
-.pz-q{font-style:normal;color:var(--accent);font-weight:800;margin-left:6px}
+.pz-chk li[data-act]{cursor:pointer;border-radius:10px;padding:9px 10px;margin:0 -4px;min-height:44px;align-items:center!important;background:rgba(255,255,255,.55);border:1px solid var(--line)}.pz-chk li[data-act]:active{background:rgba(0,0,0,.06)}
+.pz-chk{gap:6px 14px!important}
+.pz-q{font-style:normal;color:var(--accent);font-weight:800;margin-left:8px;font-size:18px;line-height:1}
 .mgahora{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 .mgahora span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}.mgahora p{margin:3px 0 0;font-size:13.5px}
 .mgexp{font-size:13.5px;color:var(--fg-dim);margin:0 0 10px}
@@ -996,8 +997,8 @@ td.num{font-family:var(--f-mono);text-align:right}
 .trwait{text-align:center;font-size:13px;color:var(--fg-dim);margin:10px 0 0}
 .trwait b{font-variant-numeric:tabular-nums;font-size:15px}
 /* ====================== ESTATUS DEL LABORATORIO ====================== */
-.pz{cursor:pointer}
-.pz-ver{flex:1 0 100%;margin:-4px 0 0;font-size:12.5px;font-weight:700;color:var(--accent);text-align:right}
+
+.pz-ver{flex:1 0 100%;margin:-4px 0 0;font-size:13.5px;font-weight:700;color:var(--accent);text-align:right;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit}
 .esresumen{margin:0 0 12px;font-size:14px;color:var(--fg-dim)}
 .esinf{display:flex;justify-content:flex-end;margin:-4px 0 10px}
 .estblk{display:flex;gap:10px;align-items:center;border:1.5px dashed #B7A6E6;background:#F7F4FD;border-radius:12px;padding:10px 12px;margin:0 0 12px}
@@ -3508,7 +3509,7 @@ function vMetaEquipo(){
   const msg=ganado?`¡Ya ganamos ${ganado.n.toLowerCase()}!${sig?` Vamos por ${sig.n.toLowerCase()}.`:""}`:"Cada tarea cumplida suma para todos.";
   const chk=(ok,t,k)=>`<li class="${ok?"ok":""}" data-act="metaGuia" data-k="${k}" role="button" title="Ver qué falta"><span>${ok?"✓":"○"}</span>${t}<i class="pz-q">›</i></li>`;
   const esAdmin=yo()&&yo().admin;
-  return `<section class="pz" data-act="go-estatus" role="button" tabindex="0" aria-label="Meta del equipo: ver estatus EIME y 5S">
+  return `<section class="pz" aria-label="Meta del equipo">
     <div class="pz-tx"><span class="eyebrow">Meta del equipo · ciclo ${c.n}${esAdmin?`<button class="iconbtn" data-act="metaCfg" title="Configurar metas y carretera" aria-label="Configurar metas y carretera">${ic("gear",14)}</button>`:""}</span>
       <h3>Si cumplimos todos, celebramos todos</h3>
       <p>${fmt(c.ini)} al ${fmt(c.fin)} · quedan ${dias} días. ${msg}</p>
@@ -3522,7 +3523,7 @@ function vMetaEquipo(){
       </ul></div>
     <div class="pz-premios">${PR.map(p=>`<div class="pz-p ${a.pct>=p.pct?"ok":""}" data-k="${p.k}" title="${esc(p.req)}">
       ${ilustracion(p.k)}<b>${p.n}</b><span>${p.pct}%</span></div>`).join("")}</div>
-    <span class="pz-ver">${repVentanaC()&&!(repCfgC().hecho&&String(repCfgC().hecho.fecha||"").slice(0,7)===hoyS().slice(0,7))?`<b class="pz-rep">📑 Reportes de ${repMes()} listos para emitir</b> `:""}Ver estatus EIME y 5S ›</span>
+    <button class="pz-ver" data-act="go-estatus">${repVentanaC()&&!(repCfgC().hecho&&String(repCfgC().hecho.fecha||"").slice(0,7)===hoyS().slice(0,7))?`<b class="pz-rep">📑 Reportes de ${repMes()} listos para emitir</b> `:""}Ver estatus EIME y 5S ›</button>
   </section>`;
 }
 
@@ -4262,12 +4263,9 @@ const MG_TIT={eime:"EIME al día",p1:"Evidencias mínimas por plano",p5:"Evidenc
 function mgResp(z){ const o=z.resp?U(z.resp):null; return o?primer(o.nombre):"sin responsable"; }
 function metaGuiaHTML(k){
   const D=metaDatos(), {c,a,obj,min,P,eq,tramo}=D;
-  const falta1=[a.eOk<a.eTot?`${a.eTot-a.eOk} período${a.eTot-a.eOk>1?"s":""} de EIME atrasado${a.eTot-a.eOk>1?"s":""}`:"",
-    ...P.filter(x=>x.n<min).map(x=>`${esc(x.p.nombre)} (${x.n}/${min})`)].filter(Boolean);
-  const ahora={1:`Primer tramo (hasta 50 %): EIME al día y al menos ${min} evidencia${min===1?"":"s"} aprobada${min===1?"":"s"} en cada plano. Mientras no se complete, las otras filas no mueven la barra.${falta1.length?` <b>Falta:</b> ${falta1.join(" · ")}.`:""}`,
-    2:`Segundo tramo (50 % → 70 %): sumar evidencias hasta llegar a ${obj} por plano.`,
-    3:`Tercer tramo (70 % → 90 %): que cada zona tenga al menos una evidencia aprobada.`,
-    4:`¡Todo cumplido! La barra está completa.`}[tramo];
+  const faltan={1:[a.eOk<a.eTot?`${a.eTot-a.eOk} ${a.eTot-a.eOk>1?"verificaciones":"verificación"} de EIME atrasada${a.eTot-a.eOk>1?"s":""}`:"",...P.filter(x=>x.n<min).map(x=>`${esc(x.p.nombre)} (${x.n}/${min})`)],
+    2:P.filter(x=>x.n<obj).map(x=>`${esc(x.p.nombre)} (${x.n}/${obj})`),3:[`${a.zonas-a.zOk} zona${a.zonas-a.zOk>1?"s":""} sin evidencia`],4:[]}[tramo].filter(Boolean);
+  const ahora=faltan.length?`<b>Falta:</b> ${faltan.join(" · ")}`:`✓ ¡Meta completa!`;
   const fila=(izq,der,cls)=>`<div class="mgrow ${cls||""}"><span>${izq}</span><b>${der}</b></div>`;
   let explica="", lista="";
   if(k==="eime"){
@@ -4293,33 +4291,13 @@ function metaGuiaHTML(k){
       :`<p class="mgok">✓ Todas las zonas tienen evidencia en este ciclo.</p>`);
   }
   return `${phead(MG_TIT[k]||"Meta del equipo")}<div class="pbody">
-    <div class="mgahora"><span>Qué mueve la barra ahora</span><p>${ahora}</p></div>
-    <p class="mgexp">${explica}</p>
+    <div class="mgahora"><p>${ahora}</p></div>
     <div class="mglista">${lista}</div>
-    <div class="mgia"><button class="btn sm" data-act="metaIA" data-k="${k}">✨ Pedir un plan al juez IA</button><div id="mgIA"></div></div>
-    <details class="mgdet"><summary>¿Por qué a veces no se mueve?</summary><ul>
-      <li>Solo cuentan las evidencias <b>aprobadas por el juez</b> desde el ${fmt(c.ini)} (inicio del ciclo).</li>
-      <li>Las que un compañero marcó como <b>observadas</b> no cuentan.</li>
-      <li>Estrella fugaz, Territorio y Rincones no suman a esta meta.</li>
-      <li>La barra avanza por tramos: lo del tramo siguiente se nota recién cuando se completa el anterior.</li>
-      <li>En «${obj} evidencias por plano», una vez que un plano llega a ${obj} las siguientes ya no suman ahí.</li></ul></details>
+
   </div>`;
 }
-function metaResumenTxt(k){
-  const D=metaDatos(), {c,a,obj,min,P,eq,tramo}=D;
-  let t=`Ciclo ${fmt(c.ini)} al ${fmt(c.fin)} (quedan ${diffDias(c.fin)+1} días). Avance ${a.pct}%. Tramo actual ${tramo}.\n`;
-  t+=`EIME: ${a.eOk}/${a.eTot}. Planos con al menos ${min} evidencias: ${a.p1}/${a.planos}. Evidencias con tope ${obj} por plano: ${a.p5}/${obj*a.planos}. Zonas con evidencia: ${a.zOk}/${a.zonas}.\n`;
-  if(eq.length) t+="EIME pendientes: "+eq.map(x=>`${x.e.n} (${primer((U(x.e.resp)||{}).nombre||"")}, ${x.t==="atrasado"?"atrasado":"vence "+fmt(x.per.fin)})`).join("; ")+"\n";
-  P.forEach(x=>{ t+=`Plano ${x.p.nombre}: ${x.n} evidencias; zonas sin evidencia: ${x.sin.map(z=>`${z.n} (${mgResp(z)})`).join(", ")||"ninguna"}\n`; });
-  t+=`La persona pregunta por la fila: ${MG_TIT[k]}.`;
-  return t.slice(0,3500);
-}
 const MGACT={
-  metaGuia(d,el,ev){ if(ev) ev.stopPropagation(); openSheet(metaGuiaHTML(d.k)); },
-  async metaIA(d,btn){ const box=$("#mgIA"); btn.disabled=true; btn.innerHTML=`<span class="spin"></span> El juez está pensando…`;
-    const r=await call("metaGuia",{k:d.k,resumen:metaResumenTxt(d.k)}); btn.disabled=false; btn.innerHTML="✨ Pedir otro plan";
-    if(!r.ok){ toast(r.msg,"!"); return; }
-    if(box) box.innerHTML=`<div class="mgplan"><b>Plan sugerido</b><p>${esc(r.texto||"").replace(/\n/g,"<br>")}</p></div>`; }
+  metaGuia(d,el,ev){ if(ev) ev.stopPropagation(); openSheet(metaGuiaHTML(d.k)); }
 };
 
 /* --- Reportes de fin de mes: aviso en Estatus y en la tarjeta de metas --- */
@@ -4764,7 +4742,6 @@ const LOCAL={
     DB.equipos=DB.equipos.filter(x=>x.id!==e.id);
     return okd(); },
   exportarExcel(p){ const u=authL(p); if(!u||(!u.admin&&!repVentanaC())) return err("SIN_PERMISO","Solo el administrador."); return okd({demo:true}); },
-  metaGuia(p){ if(!authL(p)) return err("PIN_INVALIDO","Vuelve a ingresar."); return okd({texto:"• (Vista previa: con el juez conectado, aquí aparece un plan corto redactado por la IA a partir de la lista de arriba.)\n• Prioriza lo que mueve la barra ahora."}); },
   reporteGuardado(p){ const u=authL(p); if(!u) return err("PIN_INVALIDO","Vuelve a ingresar."); if(!repVentanaC()) return err("FUERA","Fuera de los últimos días del mes.");
     DB.config.REPORTES=Object.assign(repCfgC(),{hecho:p.deshacer?null:(repCfgC().hecho||{uid:u.id,fecha:hoyS(),ts:Date.now()})}); return okd(); },
   guardarPlano5s(p){ if(!adminL(p)) return err("SIN_PERMISO","Solo el administrador.");
