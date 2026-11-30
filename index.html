@@ -783,6 +783,10 @@ td.num{font-family:var(--f-mono);text-align:right}
 .mgbar{height:7px;border-radius:99px;background:var(--surface-2);margin:6px 0 4px;overflow:hidden}.mgbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
 .mgplano small{font-size:12px;color:var(--fg-mute)}
 .mgz{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mgz span{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:600}.mgz small{display:block;font-weight:500;color:var(--fg-mute);font-size:11px}
+.mgmio{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;text-align:left;cursor:pointer;min-height:40px}
+.mgmio small{display:block;font-weight:600;font-size:11px;opacity:.9}.mgmas{align-self:center;font-size:12px;color:var(--fg-mute);border:0!important}
+.mgpie{display:flex;justify-content:flex-end;margin-top:6px}.mgir{background:none;border:0;color:var(--accent);font-weight:700;font-size:13px;padding:6px 0;cursor:pointer;font-family:inherit}
+.mgrow.mio{border-color:var(--accent);cursor:pointer}.mgrow.mio>b{color:var(--accent)}
 .mgresp{display:flex;flex-wrap:wrap;gap:6px}.mgresp span{background:var(--surface-2);border-radius:99px;padding:3px 10px;font-size:12.5px}
 .mgok{color:var(--ok);font-weight:700;font-size:13.5px}
 .mgia{margin:14px 0 6px}.mgplan{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--m-s5);border-radius:10px;padding:10px 12px;background:var(--surface)}.mgplan p{margin:4px 0 0;font-size:13.5px}
@@ -4260,6 +4264,12 @@ function metaDatos(){
   return {c,a,obj,min,P,eq,tramo};
 }
 const MG_TIT={eime:"EIME al día",p1:"Evidencias mínimas por plano",p5:"Evidencias por plano",zonas:"Todas las zonas con evidencia"};
+const mgMio=z=>!!yo()&&!yo().observador&&z.resp===yo().id;
+const mgOrden=L=>L.slice().sort((x,y)=>mgMio(y)-mgMio(x));
+function mgChips(p,zs,max){ const L=mgOrden(zs), v=L.slice(0,max||99);
+  return `<div class="mgz">${v.map(z=>mgMio(z)?`<button class="mgmio" data-act="mgHacer" data-p="${p.id}" data-z="${z.id}">${esc(z.n)}<small>Tuya · hacer 5S ›</small></button>`
+    :`<span>${esc(z.n)}<small>${esc(mgResp(z))}</small></span>`).join("")}${L.length>v.length?`<span class="mgmas">+${L.length-v.length}</span>`:""}</div>`; }
+const mgIrPlano=p=>`<button class="mgir" data-act="mgPlano" data-p="${p.id}">Ver plano ›</button>`;
 function mgResp(z){ const o=z.resp?U(z.resp):null; return o?primer(o.nombre):"sin responsable"; }
 function metaGuiaHTML(k){
   const D=metaDatos(), {c,a,obj,min,P,eq,tramo}=D;
@@ -4270,7 +4280,9 @@ function metaGuiaHTML(k){
   let explica="", lista="";
   if(k==="eime"){
     explica=`Cuenta cada período de verificación (mes o quincena) de cada equipo dentro del ciclo, a medida que se cierra o se verifica. <b>${a.eOk}/${a.eTot}</b> son los períodos cumplidos de los que ya debían estar.`;
-    lista=eq.length?eq.map(x=>fila(`<b>${esc(x.e.n)}</b><small>${esc(primer((U(x.e.resp)||{}).nombre||""))} · ${esc(x.per.nombre)}</small>`,x.t==="atrasado"?"Atrasado":`Vence ${fmt(x.per.fin)}`,x.t==="atrasado"?"mal":"")).join("")
+    lista=eq.length?eq.slice().sort((x,y)=>(y.e.resp===(yo()||{}).id)-(x.e.resp===(yo()||{}).id)).map(x=>{ const mio=!!yo()&&!yo().observador&&x.e.resp===yo().id;
+      const h=fila(`<b>${esc(x.e.n)}</b><small>${mio?"Tuyo":esc(primer((U(x.e.resp)||{}).nombre||""))} · ${esc(x.per.nombre)}</small>`,mio?"Verificar ›":x.t==="atrasado"?"Atrasado":`Vence ${fmt(x.per.fin)}`,(x.t==="atrasado"?"mal ":"")+(mio?"mio":""));
+      return mio?h.replace('<div class="mgrow','<div data-act="mgEq" data-id="'+x.e.id+'" role="button" class="mgrow'):h; }).join("")
       :`<p class="mgok">✓ No hay verificaciones pendientes en este ciclo.</p>`;
   }else if(k==="p1"||k==="p5"){
     const meta=k==="p1"?min:obj;
@@ -4280,14 +4292,15 @@ function metaGuiaHTML(k){
     lista=!pend.length?`<p class="mgok">✓ Todos los planos ya cumplen esta fila.</p>`:pend.sort((x,y)=>x.n-y.n).map(x=>{ const f=Math.max(0,meta-x.n);
       return `<div class="mgplano ${f?"":"ok"}"><div class="mgph"><b>${esc(x.p.nombre)}</b><span>${Math.min(x.n,meta)}/${meta}${f?` · faltan ${f}`:" ✓"}</span></div>
         <div class="mgbar"><i style="width:${Math.min(100,x.n/meta*100)}%"></i></div>
-        ${f&&x.sin.length?`<small>Zonas sin evidencia aquí: ${x.sin.slice(0,6).map(z=>`${esc(z.n)} (${esc(mgResp(z))})`).join(", ")}${x.sin.length>6?` y ${x.sin.length-6} más`:""}</small>`:""}</div>`; }).join("");
+        ${f&&x.sin.length?`<small>Sin evidencia todavía:</small>${mgChips(x.p,x.sin,8)}`:f?`<small>Todas sus zonas tienen evidencia: cualquier evidencia nueva aquí suma.</small>${mgChips(x.p,x.p.zonas.filter(mgMio),8)}`:""}
+        <div class="mgpie">${mgIrPlano(x.p)}</div></div>`; }).join("");
   }else{
     explica=`Cuenta las zonas del plano que tienen al menos una evidencia aprobada en este ciclo (una gaveta o rincón cuenta para su zona). Van <b>${a.zOk} de ${a.zonas}</b>.`;
     const porP=P.filter(x=>x.sin.length);
     const porR={}; porP.forEach(x=>x.sin.forEach(z=>{ const r=mgResp(z); porR[r]=(porR[r]||0)+1; }));
     lista=(porP.length?`<div class="mgresp">${Object.entries(porR).sort((x,y)=>y[1]-x[1]).map(([r,n])=>`<span><b>${esc(r)}</b> ${n}</span>`).join("")}</div>`:"")+
       (porP.length?porP.map(x=>`<div class="mgplano"><div class="mgph"><b>${esc(x.p.nombre)}</b><span>${x.sin.length} sin evidencia</span></div>
-        <div class="mgz">${x.sin.map(z=>`<span>${esc(z.n)}<small>${esc(mgResp(z))}</small></span>`).join("")}</div></div>`).join("")
+        ${mgChips(x.p,x.sin)}<div class="mgpie">${mgIrPlano(x.p)}</div></div>`).join("")
       :`<p class="mgok">✓ Todas las zonas tienen evidencia en este ciclo.</p>`);
   }
   return `${phead(MG_TIT[k]||"Meta del equipo")}<div class="pbody">
@@ -4297,6 +4310,9 @@ function metaGuiaHTML(k){
   </div>`;
 }
 const MGACT={
+  mgHacer(d){ closeSheet(); abrirEvid5(d.p,d.z); },
+  mgPlano(d){ closeSheet(); s5Plano=d.p; go("s5"); },
+  mgEq(d){ closeSheet(); abrirEq(d.id); },
   metaGuia(d,el,ev){ if(ev) ev.stopPropagation(); openSheet(metaGuiaHTML(d.k)); }
 };
 
