@@ -1005,6 +1005,34 @@ td.num{font-family:var(--f-mono);text-align:right}
 .pz-ver{flex:1 0 100%;margin:-4px 0 0;font-size:13.5px;font-weight:700;color:var(--accent);text-align:right;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit}
 .esresumen{margin:0 0 12px;font-size:14px;color:var(--fg-dim)}
 .esinf{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.reclist{display:flex;flex-direction:column;gap:10px}
+.recrow{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}.recrow.dest{border-color:#D4A017;box-shadow:0 0 0 1px #D4A017 inset}
+.rech{display:flex;gap:10px;align-items:center;margin-bottom:8px}.rech>div{flex:1;min-width:0;display:flex;flex-direction:column}.rech small{font-size:12px;color:var(--fg-mute)}
+.recpet{width:44px;height:44px;flex:none}.recpet svg{width:100%;height:100%}
+.recdest{font-size:12.5px;font-weight:700;display:flex;gap:5px;align-items:center;flex:none}
+.recrow textarea{width:100%;font-size:13.5px;resize:vertical}
+.rc-pag{display:flex;flex-direction:column;align-items:center;gap:16px}
+.rc-hold{flex:none;overflow:hidden}
+.rc{--k:1;position:relative;width:calc(148mm*var(--k));height:calc(105mm*var(--k));background:#FFFDF8;color:#1E2A33;box-sizing:border-box;padding:calc(7mm*var(--k));display:grid;grid-template-columns:calc(40mm*var(--k)) 1fr;gap:calc(6mm*var(--k));
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.18);overflow:hidden;border:calc(1.2mm*var(--k)) solid #F3E6CC;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.rc *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;letter-spacing:normal;text-transform:none}
+.rc.dest{border-color:#E7C35A;background:linear-gradient(135deg,#FFF9E6 0%,#FFFDF8 55%)}
+.rc-cinta{position:absolute;top:calc(5mm*var(--k));right:calc(5mm*var(--k));background:#D4A017;color:#fff;font-weight:800;font-size:calc(7.5pt*var(--k));padding:calc(1mm*var(--k)) calc(3mm*var(--k));border-radius:99px}
+.rc-izq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1mm*var(--k));text-align:center}
+.rc-pet{width:calc(38mm*var(--k));height:calc(38mm*var(--k));border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFF3D6,#F4E2BC);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rc[data-st="flaca"] .rc-pet,.rc[data-st="enferma"] .rc-pet{background:radial-gradient(circle at 50% 40%,#F1F3F5,#DDE3E8)}
+.rc-pet svg{width:88%;height:88%}
+.rc-izq b{font-size:calc(10pt*var(--k));margin-top:calc(1mm*var(--k))}.rc-izq span{font-size:calc(7.5pt*var(--k));color:#6B7884}
+.rc-der{display:flex;flex-direction:column;min-width:0}
+.rc-eye{font-size:calc(7pt*var(--k));font-weight:800;letter-spacing:.14em!important;text-transform:uppercase!important;color:#B07D12}
+.rc h2{margin:calc(.8mm*var(--k)) 0 calc(2.4mm*var(--k));font-size:calc(19pt*var(--k));line-height:1.1;font-weight:800;color:#0B5560}
+.rc-msg{margin:0;font-size:calc(10pt*var(--k));line-height:1.45;color:#2A3742}
+.rc-chips{display:flex;flex-wrap:wrap;gap:calc(1.4mm*var(--k));margin-top:calc(3mm*var(--k))}
+.rc-chips span{font-size:calc(7pt*var(--k));font-weight:700;background:#F2EFE6;border-radius:99px;padding:calc(.7mm*var(--k)) calc(2.4mm*var(--k));color:#4A5763}
+.rc-premio{margin-top:auto;display:flex;align-items:flex-end;gap:calc(2mm*var(--k));font-size:calc(9.5pt*var(--k));font-weight:800;color:#0B5560}
+.rc-premio i{flex:1;border-bottom:calc(.35mm*var(--k)) solid #8A96A1;height:calc(5mm*var(--k))}
+.rc-pie{display:flex;justify-content:space-between;margin-top:calc(2.6mm*var(--k));font-size:calc(7pt*var(--k));color:#8A96A1}
+
 .estblk{display:flex;gap:10px;align-items:center;border:1.5px dashed #B7A6E6;background:#F7F4FD;border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .estblk>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.estblk b{font-size:14px}.estblk span{font-size:12.5px;color:var(--fg-dim)}
 .estblk.ok{border-style:solid;border-color:var(--ok);background:var(--surface)}
@@ -5183,7 +5211,7 @@ function vAjustes(){
   }else if(ajTab==="rincones"){
     cuerpo=vRincones(yo());
   }else if(ajTab==="premios"){
-    cuerpo=vPremiosAdmin();
+    cuerpo=recPanel()+vPremiosAdmin();
   }else{
     cuerpo=vExpBody();
   }
@@ -5191,6 +5219,96 @@ function vAjustes(){
     ${vEmergencias()}
     <div class="tabs" style="margin-bottom:14px;display:inline-flex">${T.map(([k,l])=>`<button data-act="ajtab" data-t="${k}" aria-pressed="${ajTab===k}">${l}</button>`).join("")}</div>${cuerpo}`;
 }
+/* ====================== RECONOCIMIENTOS DEL CICLO ======================
+   Una tarjeta por persona para imprimir y entregar en sobre: mensaje según su aporte
+   (editable), su mascota como está hoy, un espacio para escribir el premio a mano y la fecha. */
+const REC_TAM={a6:{k:1,n:"Pequeña",d:"A6 · ¼ de hoja",page:"148mm 105mm"},a5:{k:1.414,n:"Media hoja",d:"A5",page:"210mm 148mm"}};
+let REC=null;
+function recCiclo(cual){ const c=cicloActual(); if(cual!=="ant"||c.n<2) return c;
+  const ini=addDays(c.ini,-CICLO_DIAS); return {n:c.n-1,ini,fin:addDays(c.ini,-1)}; }
+function recMetricas(u,c){
+  const hoy=hoyS(); let tot=0,ok=0;
+  DB.equipos.filter(e=>activoEq(e)&&e.resp===u.id).forEach(e=>{ let per=periodoEime(e.freq,c.ini<RUTA_INICIO?RUTA_INICIO:c.ini);
+    while(per.fin<=c.fin){ const v=DB.verif.some(x=>x.eq===e.id&&x.fecha>=per.ini&&x.fecha<=per.finCal); if(per.fin<hoy||v){ tot++; if(v) ok++; } per=sigPeriodo(e.freq,per); } });
+  const E=evid5().filter(x=>x.uid===u.id&&x.ver==="APROBADO"&&x.rev!=="OBSERVADA"&&x.fecha>=c.ini&&x.fecha<=c.fin);
+  let subio=0; const antes=addDays(c.ini,-1);
+  planosDB().forEach(pl=>pl.zonas.filter(z=>z.resp===u.id).forEach(z=>{ subio+=Math.max(0,a5Zona(pl,z,c.fin)-a5Zona(pl,z,antes)); }));
+  return {tot,ok,pct:tot?ok/tot:0,n5:E.length,zonas:new Set(E.map(x=>x.zona)).size,subio,est:u.estrellasMes||0};
+}
+function recMensajes(L){
+  const usadas=new Set(), toma=(arr,i)=>{ for(let k=0;k<arr.length;k++){ const t=arr[(i+k)%arr.length]; if(!usadas.has(t)){ usadas.add(t); return t; } } return arr[i%arr.length]; };
+  const AB=["Tu compromiso con el equipo se notó.","Tu aporte hizo la diferencia este ciclo.","Qué buen ciclo hiciste.","Se nota tu dedicación en cada detalle.","Empujaste al equipo hacia adelante.","Tu constancia nos inspira.","Este ciclo dejaste tu marca.","Sumaste con muchísima energía."];
+  const CI=["¡Sigue así!","Vamos por más en el próximo ciclo.","El equipo es mejor contigo.","Orgullosos de tu trabajo.","A seguir sumando juntos.","¡Gracias de verdad!","Que el próximo ciclo sea aún mejor."];
+  return L.map((x,i)=>{ const m=x.m, f=[];
+    if(x.rank===0) f.push(toma([`Terminaste el ciclo en lo más alto del corral, con ${m.est} estrellas.`,`Fuiste quien más brilló en el corral: ${m.est} estrellas.`],i));
+    else if(x.rank===1) f.push(toma([`Quedaste en el segundo lugar del corral con ${m.est} estrellas.`,`Tus ${m.est} estrellas te dejan entre los mejores del ciclo.`],i));
+    if(m.tot&&m.pct===1) f.push(toma([`Tus ${m.ok} verificaciones EIME llegaron a tiempo: el laboratorio puede confiar en cada medición.`,`Cero atrasos en tus EIME: precisión de verdad.`,`Cumpliste todas tus verificaciones EIME del ciclo.`],i));
+    else if(m.tot&&m.pct>=.7) f.push(toma([`Mantuviste tus equipos casi siempre al día (${m.ok} de ${m.tot}).`,`Tus EIME estuvieron al día la mayor parte del ciclo.`],i));
+    if(m.n5>=8) f.push(toma([`Subiste ${m.n5} evidencias 5S: tu huella se nota en todo el laboratorio.`,`${m.n5} evidencias 5S aprobadas: eres motor del orden.`],i));
+    else if(m.n5>=3) f.push(toma([`Con ${m.n5} evidencias 5S aprobadas, tus zonas se ven distintas.`,`Tus ${m.n5} evidencias 5S ayudaron a que el equipo avanzara.`,`Ordenaste y limpiaste ${m.zonas} zona${m.zonas===1?"":"s"} con ${m.n5} evidencias aprobadas.`],i));
+    else if(m.n5>0) f.push(toma([`Diste pasos firmes en 5S con ${m.n5} evidencia${m.n5===1?"":"s"} aprobada${m.n5===1?"":"s"}.`,`Tu aporte en 5S también cuenta: ${m.n5} evidencia${m.n5===1?"":"s"} aprobada${m.n5===1?"":"s"}.`],i));
+    if(m.subio>=2&&f.length<3) f.push(toma([`Tus zonas subieron ${m.subio} etapas 5S.`,`Llevaste tus zonas ${m.subio} etapas más arriba en las 5S.`],i));
+    if(!f.length) f.push(toma(["Estar y sumar al equipo también cuenta; el próximo ciclo es tu momento para brillar.","Cada aporte cuenta, y el tuyo también: vamos juntos por el próximo ciclo."],i));
+    return [toma(AB,i), ...f.slice(0,2), toma(CI,i)].join(" ");
+  });
+}
+function recPreparar(cual){
+  const c=recCiclo(cual);
+  const L=jugadores().map(u=>({u,m:recMetricas(u,c)})).sort((a,b)=>b.m.est-a.m.est||b.m.n5-a.m.n5||b.m.ok-a.m.ok);
+  L.forEach((x,i)=>{ x.rank=i<2&&x.m.est>0?i:-1; x.dest=x.rank>=0; });
+  const msgs=recMensajes(L); L.forEach((x,i)=>x.msg=msgs[i]);
+  REC={cual,c,L,tam:(REC&&REC.tam)||"a6"};
+}
+function recPinta(){
+  const {c,L}=REC;
+  openSheet(`${phead("Reconocimientos del ciclo")}<div class="pbody">
+    <p class="j5tip">Una tarjeta por persona con su mascota como está hoy, un mensaje según su aporte y una línea para escribir el premio a mano. Puedes corregir cada mensaje antes de imprimir.</p>
+    <div class="esttam" style="margin-bottom:8px">${["ant","act"].map(k=>{ const cc=recCiclo(k); return k==="ant"&&cicloActual().n<2?"":`<button data-act="recCiclo" data-k="${k}" aria-pressed="${REC.cual===k}">Ciclo ${cc.n}<small>${fmt(cc.ini)} al ${fmt(cc.fin)}</small></button>`; }).join("")}</div>
+    <div class="reclist">${L.map((x,i)=>`<div class="recrow ${x.dest?"dest":""}">
+      <div class="rech"><span class="recpet">${petOf(x.u,{info:info(x.u)})}</span><div><b>${esc(x.u.nombre)}</b>
+        <small>★ ${x.m.est} · EIME ${x.m.tot?Math.round(x.m.pct*100)+" %":"—"} · ${x.m.n5} evid. 5S${x.m.subio?` · +${x.m.subio} etapas`:""}</small></div>
+        <label class="recdest"><input type="checkbox" data-recdest="${i}" ${x.dest?"checked":""}> Destacado</label></div>
+      <textarea class="inp" rows="3" data-recmsg="${i}" maxlength="320">${esc(x.msg)}</textarea></div>`).join("")}</div>
+    <label class="fl" style="margin-top:12px">Tamaño de la tarjeta</label>
+    <div class="esttam">${Object.entries(REC_TAM).map(([k,t])=>`<button data-act="recTam" data-k="${k}" aria-pressed="${REC.tam===k}">${t.n}<small>${t.d}</small></button>`).join("")}</div>
+    <div class="saverow" style="margin-top:12px"><button class="btn" data-act="recImprimir">${ic("doc",17)} Ver tarjetas para imprimir</button></div></div>`);
+}
+function recLee(){ document.querySelectorAll("[data-recmsg]").forEach(t=>{ REC.L[+t.dataset.recmsg].msg=t.value.trim(); });
+  document.querySelectorAll("[data-recdest]").forEach(t=>{ REC.L[+t.dataset.recdest].dest=t.checked; }); }
+function recTarjeta(x,c,k){
+  const dl=REC.L.filter(y=>y.dest), pos=dl.indexOf(x);
+  const fecha=new Date(nowMs()).toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"});
+  const i=info(x.u);
+  return `<div class="rc-hold" style="width:calc(148mm*${k});height:calc(105mm*${k})"><div class="rc ${x.dest?"dest":""}" style="--k:${k}" data-st="${i.est}">
+    ${x.dest?`<span class="rc-cinta">★ Destacado${dl.length>1?` · ${pos+1}.º`:""}</span>`:""}
+    <div class="rc-izq"><div class="rc-pet">${petOf(x.u,{info:i})}</div><b>${esc(nomMascota(x.u))}</b><span>${esc(EST_NOM[i.est])}</span></div>
+    <div class="rc-der">
+      <span class="rc-eye">Reconocimiento · Ciclo ${c.n}</span>
+      <h2>¡Gracias, ${esc(primer(x.u.nombre))}!</h2>
+      <p class="rc-msg">${esc(x.msg)}</p>
+      <div class="rc-chips"><span>★ ${x.m.est} estrellas</span>${x.m.tot?`<span>EIME ${Math.round(x.m.pct*100)} % al día</span>`:""}${x.m.n5?`<span>${x.m.n5} evidencias 5S</span>`:""}</div>
+      <div class="rc-premio"><span>Tu premio:</span><i></i></div>
+      <div class="rc-pie"><span>${fecha}</span><span>Equipo I+D · Corral Lab</span></div>
+    </div></div></div>`;
+}
+function recImprimir(){
+  recLee(); const t=REC_TAM[REC.tam], k=t.k;
+  audAbrir(`Reconocimientos · Ciclo ${REC.c.n} · ${REC.L.length} tarjetas`,`Reconocimientos ciclo ${REC.c.n}`,`<div class="rc-pag">${REC.L.map(x=>recTarjeta(x,REC.c,k)).join("")}</div>`);
+  let st=document.getElementById("estpage"); if(!st){ st=document.createElement("style"); st.id="estpage"; document.head.appendChild(st); }
+  st.textContent=`@page{size:${t.page};margin:0}@media print{.rc-pag{display:block!important}.rc-hold{width:auto!important;height:auto!important;break-after:page;page-break-after:always}.rc-hold:last-child{break-after:auto}.rc{box-shadow:none!important;height:calc(105mm*var(--k) - 1.5mm)!important}}@media screen and (max-width:700px){.rc-pag{zoom:.55}}`;
+}
+const RECACT={
+  recAbrir(){ recPreparar(cicloActual().n>1?"ant":"act"); recPinta(); },
+  recCiclo(d){ recLee(); const t=REC.tam; recPreparar(d.k); REC.tam=t; recPinta(); },
+  recTam(d){ recLee(); REC.tam=d.k; recPinta(); },
+  recImprimir(){ recImprimir(); }
+};
+function recPanel(){
+  return `<div class="rg-panel" style="margin-bottom:18px"><h3>🎁 Reconocimientos del ciclo</h3>
+    <p>Genera una tarjeta por persona para imprimir y entregar en sobre: un mensaje según su aporte, su mascota como está hoy, la fecha y una línea para escribir el premio a mano. Los 2 con más estrellas salen marcados como destacados (puedes cambiarlo).</p>
+    <button class="btn sm" data-act="recAbrir">Preparar reconocimientos</button></div>`;
+}
+
 /* ---------- Premios del ciclo (solo administrador) ---------- */
 function vPremiosAdmin(){
   const PR=premios(), c=cicloActual(), mc=misionCfg(), ef=efCfg(), ic_=inactCfg(), cf=COMIDA(), ac=adicCfg();
@@ -5749,7 +5867,7 @@ const ACT={
 document.addEventListener("click",ev=>{
   if(ev.target.closest("[data-close]")){ closeSheet(); PIN=null; return; }
   const t=ev.target.closest("[data-act]"); if(!t) return;
-  const fn=ACT[t.dataset.act]||ZACT[t.dataset.act]||EACT[t.dataset.act]||RACT[t.dataset.act]||JACT[t.dataset.act]||RTACT[t.dataset.act]||HACT[t.dataset.act]||DACT[t.dataset.act]||TRACT[t.dataset.act]||ESACT[t.dataset.act]||REPACT[t.dataset.act]||ESTACT[t.dataset.act]||MGACT[t.dataset.act]; if(fn) fn(t.dataset,t,ev);
+  const fn=ACT[t.dataset.act]||ZACT[t.dataset.act]||EACT[t.dataset.act]||RACT[t.dataset.act]||JACT[t.dataset.act]||RTACT[t.dataset.act]||HACT[t.dataset.act]||DACT[t.dataset.act]||TRACT[t.dataset.act]||ESACT[t.dataset.act]||REPACT[t.dataset.act]||ESTACT[t.dataset.act]||MGACT[t.dataset.act]||RECACT[t.dataset.act]; if(fn) fn(t.dataset,t,ev);
 });
 document.addEventListener("change",async ev=>{
   const f=ev.target.closest("[data-act-change='eqTipo'],[data-act-change='eqPasa']");
